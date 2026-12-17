@@ -23,25 +23,38 @@ from optimization.synthetic import synthetic_contributors, synthetic_scenarios
 OUT = Path(__file__).resolve().parents[1] / "docs" / "data" / "optimization.json"
 
 
-def activation_prices() -> pd.DataFrame:
+PRICE_FILE = Path(__file__).resolve().parents[1] / "data" / "market" / "zonal_prices.csv"
+
+
+def activation_prices() -> tuple[pd.DataFrame, str]:
+    """Real IESO prices when the daily job has written them, otherwise synthetic."""
+    if PRICE_FILE.exists():
+        real = pd.read_csv(PRICE_FILE)
+        real["date"] = pd.to_datetime(real["date"])
+        real = real[real["date"].dt.dayofweek < 5].copy()
+        real["eligible"] = real["he"].between(13, 16)
+        real["date"] = real["date"].dt.strftime("%Y-%m-%d")
+        if real["eligible"].any():
+            return real[["date", "he", "price", "eligible"]], "IESO day-ahead zonal prices"
     rows = []
     for d in pd.date_range("2026-06-01", periods=7).strftime("%Y-%m-%d"):
         for he in range(1, 25):
             rows.append({"date": d, "he": he,
                          "price": 40 + 60 * (12 <= he <= 18) + (he % 5) * 3,
                          "eligible": 13 <= he <= 16})
-    return pd.DataFrame(rows)
+    return pd.DataFrame(rows), "synthetic prices"
 
 
 def model_1() -> dict:
+    prices, source = activation_prices()
     schedule, info = solve_activation_schedule(
-        activation_prices(), mw=7.0, max_days=2, max_hours_per_day=2,
+        prices, mw=7.0, max_days=2, max_hours_per_day=2,
         fixed_cost_per_day=500.0)
     return {
         "title": "1. Activation hours",
         "question": "Which hours to activate?",
         "objective": "Maximize revenue (price x MW) minus a fixed cost per day",
-        "data": "synthetic prices",
+        "data": source,
         "result": {"revenue_usd": round(info["objective"], 2),
                    "schedule": schedule.to_dict(orient="records")},
     }
