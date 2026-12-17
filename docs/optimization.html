@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demand-response optimization</title>
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #f6f7f9; color: #1d2330; }
+  header { background: #1b365d; color: #fff; padding: 20px 28px; }
+  header h1 { margin: 0 0 6px; font-size: 22px; }
+  header p { margin: 0; opacity: .85; font-size: 14px; }
+  main { max-width: 1100px; margin: 0 auto; padding: 24px; display: grid; gap: 22px; }
+  .card { background: #fff; border-radius: 10px; padding: 20px 22px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .card h2 { margin: 0 0 4px; font-size: 18px; }
+  .meta { font-size: 13px; color: #5a6475; margin: 0 0 12px; }
+  .kpi { display: inline-block; margin-right: 26px; }
+  .kpi b { display: block; font-size: 20px; }
+  .kpi span { font-size: 12px; color: #5a6475; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; margin-top: 10px; }
+  th, td { text-align: right; padding: 6px 8px; border-bottom: 1px solid #eceff3; }
+  th:first-child, td:first-child { text-align: left; }
+  .note { font-size: 12px; color: #8a4b00; background: #fff4e0; padding: 8px 10px; border-radius: 6px; margin-top: 10px; }
+  .plot { height: 320px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Demand-response optimization</h1>
+  <p>Four models, four different objectives. Solved in Python with Pyomo and HiGHS. Contributor data is synthetic.</p>
+</header>
+<main>
+  <section class="card">
+    <h2 id="t1"></h2><p class="meta" id="q1"></p>
+    <div class="kpi"><b id="k1"></b><span>revenue</span></div>
+    <div id="p1" class="plot"></div>
+    <div class="note" id="n1"></div>
+  </section>
+  <section class="card">
+    <h2 id="t2"></h2><p class="meta" id="q2"></p>
+    <div class="kpi"><b id="k2"></b><span>enrollment cost</span></div>
+    <div class="kpi"><b id="k2b"></b><span>enrolled MW</span></div>
+    <div id="tb2"></div>
+  </section>
+  <section class="card">
+    <h2 id="t3"></h2><p class="meta" id="q3"></p>
+    <div class="kpi"><b id="k3"></b><span>disruption cost</span></div>
+    <div id="p3" class="plot"></div>
+  </section>
+  <section class="card">
+    <h2 id="t4"></h2><p class="meta" id="q4"></p>
+    <div id="p4" class="plot"></div>
+    <div id="tb4"></div>
+  </section>
+</main>
+<script>
+fetch("data/optimization.json")
+  .then(r => r.json())
+  .then(data => {
+    const [m1, m2, m3, m4] = data.models;
+    const set = (id, text) => document.getElementById(id).textContent = text;
+    const fmt = v => Number(v).toLocaleString(undefined, {maximumFractionDigits: 2});
+
+    // Model 1: revenue per activated hour
+    set("t1", m1.title); set("q1", `${m1.question} Objective: ${m1.objective}. Data: ${m1.data}.`);
+    set("k1", "$" + fmt(m1.result.revenue_usd));
+    const s = m1.result.schedule;
+    Plotly.newPlot("p1", [{
+      type: "bar", x: s.map(r => `${r.date} HE${r.he}`), y: s.map(r => r.revenue),
+      marker: {color: "#1b365d"}
+    }], {margin: {t: 10}, yaxis: {title: "Revenue ($)"}}, {displayModeBar: false});
+    set("n1", "Prices are synthetic until the pipeline publishes IESO zonal prices.");
+
+    // Model 2: selection table
+    set("t2", m2.title); set("q2", `${m2.question} Objective: ${m2.objective}. Data: ${m2.data}.`);
+    set("k2", "$" + fmt(m2.result.cost_usd)); set("k2b", fmt(m2.result.enrolled_mw) + " MW");
+    const rows = m2.result.table.map(r =>
+      `<tr><td>${r.name}</td><td>${fmt(r.capacity_mw)}</td><td>${r.enrolled ? "yes" : "no"}</td><td>${fmt(r.share_of_enrolled * 100)}%</td></tr>`
+    ).join("");
+    document.getElementById("tb2").innerHTML =
+      `<table><tr><th>Contributor</th><th>Capacity (MW)</th><th>Enrolled</th><th>Share of enrolled</th></tr>${rows}</table>`;
+
+    // Model 3: stacked curtailment by hour
+    set("t3", m3.title); set("q3", `${m3.question} Objective: ${m3.objective}. Data: ${m3.data}.`);
+    set("k3", "$" + fmt(m3.result.cost_usd));
+    const t3 = m3.result.table;
+    const names3 = Object.keys(t3[0]).filter(k => !["hour", "required_mw"].includes(k));
+    Plotly.newPlot("p3", names3.map(n => ({
+      type: "bar", name: n, x: t3.map(r => `HE${r.hour}`), y: t3.map(r => r[n])
+    })).concat([{
+      type: "scatter", mode: "lines+markers", name: "Required", x: t3.map(r => `HE${r.hour}`),
+      y: t3.map(r => r.required_mw), line: {color: "#111", dash: "dot"}
+    }]), {barmode: "stack", margin: {t: 10}, yaxis: {title: "MW"}}, {displayModeBar: false});
+
+    // Model 4: trade-off curve
+    set("t4", m4.title); set("q4", `${m4.question} Objective: ${m4.objective}. Data: ${m4.data}.`);
+    const sweep = m4.result.sweep;
+    Plotly.newPlot("p4", [{
+      type: "scatter", mode: "lines+markers+text", x: sweep.map(r => r.cost_usd),
+      y: sweep.map(r => r.worst_case_mw), text: sweep.map(r => "λ=" + r.lambda),
+      textposition: "top center", name: "Worst-case MW"
+    }], {margin: {t: 10}, xaxis: {title: "Commitment cost ($)"}, yaxis: {title: "Worst-case delivered (MW)"}},
+    {displayModeBar: false});
+    const rows4 = sweep.map(r =>
+      `<tr><td>${r.lambda}</td><td>${fmt(r.cost_usd)}</td><td>${fmt(r.worst_case_mw)}</td><td>${fmt(r.expected_mw)}</td></tr>`
+    ).join("");
+    document.getElementById("tb4").innerHTML =
+      `<table><tr><th>λ</th><th>Cost ($)</th><th>Worst-case (MW)</th><th>Expected (MW)</th></tr>${rows4}</table>`;
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+{
+  "generated_at": "2026-12-17T19:47:20+00:00",
+  "note": "Models solved with Pyomo and HiGHS. Contributor data is synthetic.",
+  "models": [
+    {
+      "title": "1. Activation hours",
+      "question": "Which hours to activate?",
+      "objective": "Maximize revenue (price x MW) minus a fixed cost per day",
+      "data": "synthetic prices",
+      "result": {
+        "revenue_usd": 2094.0,
+        "schedule": [
+          {
+            "date": "2026-06-01",
+            "he": 13,
+            "price": 109,
+            "revenue": 763.0
+          },
+          {
+            "date": "2026-06-01",
+            "he": 14,
+            "price": 112,
+            "revenue": 784.0
+          },
+          {
+            "date": "2026-06-05",
+            "he": 13,
+            "price": 109,
+            "revenue": 763.0
+          },
+          {
+            "date": "2026-06-05",
+            "he": 14,
+            "price": 112,
+            "revenue": 784.0
+          }
+        ]
+      }
+    },
+    {
+      "title": "2. Contributor selection",
+      "question": "Which contributors to enroll?",
+      "objective": "Minimize enrollment cost to reach 2.5 MW, max 60% share each",
+      "data": "synthetic contributors",
+      "result": {
+        "cost_usd": 3.63,
+        "enrolled_mw": 2.7,
+        "table": [
+          {
+            "name": "Alpha",
+            "capacity_mw": 5.0,
+            "enrolled": false,
+            "share_of_enrolled": 0.0
+          },
+          {
+            "name": "Bravo",
+            "capacity_mw": 1.5,
+            "enrolled": true,
+            "share_of_enrolled": 0.556
+          },
+          {
+            "name": "Charlie",
+            "capacity_mw": 0.9,
+            "enrolled": true,
+            "share_of_enrolled": 0.333
+          },
+          {
+            "name": "Delta",
+            "capacity_mw": 0.3,
+            "enrolled": true,
+            "share_of_enrolled": 0.111
+          }
+        ]
+      }
+    },
+    {
+      "title": "3. Curtailment dispatch",
+      "question": "How much should each contributor curtail each hour?",
+      "objective": "Minimize disruption cost, with capacity and ramp limits",
+      "data": "synthetic contributors",
+      "result": {
+        "cost_usd": 69.3,
+        "table": [
+          {
+            "hour": 13,
+            "required_mw": 3.0,
+            "Alpha": 2.1,
+            "Bravo": 0.0,
+            "Charlie": 0.9,
+            "Delta": 0.0
+          },
+          {
+            "hour": 14,
+            "required_mw": 4.5,
+            "Alpha": 3.6,
+            "Bravo": 0.0,
+            "Charlie": 0.9,
+            "Delta": 0.0
+          },
+          {
+            "hour": 15,
+            "required_mw": 5.0,
+            "Alpha": 4.1,
+            "Bravo": 0.0,
+            "Charlie": 0.9,
+            "Delta": 0.0
+          },
+          {
+            "hour": 16,
+            "required_mw": 5.0,
+            "Alpha": 4.1,
+            "Bravo": 0.0,
+            "Charlie": 0.9,
+            "Delta": 0.0
+          },
+          {
+            "hour": 17,
+            "required_mw": 4.0,
+            "Alpha": 3.1,
+            "Bravo": 0.0,
+            "Charlie": 0.9,
+            "Delta": 0.0
+          },
+          {
+            "hour": 18,
+            "required_mw": 2.5,
+            "Alpha": 1.6,
+            "Bravo": 0.0,
+            "Charlie": 0.9,
+            "Delta": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "title": "4. Robust commitment",
+      "question": "What to commit when delivery is uncertain?",
+      "objective": "Maximize worst-case delivered MW minus lambda x cost",
+      "data": "synthetic contributors and scenarios",
+      "result": {
+        "sweep": [
+          {
+            "lambda": 0.0,
+            "cost_usd": 8.63,
+            "worst_case_mw": 4.382,
+            "expected_mw": 6.484,
+            "committed_mw": [
+              5.0,
+              1.5,
+              0.9,
+              0.3
+            ],
+            "names": [
+              "Alpha",
+              "Bravo",
+              "Charlie",
+              "Delta"
+            ]
+          },
+          {
+            "lambda": 0.25,
+            "cost_usd": 8.63,
+            "worst_case_mw": 4.382,
+            "expected_mw": 6.484,
+            "committed_mw": [
+              5.0,
+              1.5,
+              0.9,
+              0.3
+            ],
+            "names": [
+              "Alpha",
+              "Bravo",
+              "Charlie",
+              "Delta"
+            ]
+          },
+          {
+            "lambda": 0.5,
+            "cost_usd": 5.0,
+            "worst_case_mw": 2.9,
+            "expected_mw": 4.175,
+            "committed_mw": [
+              5.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "names": [
+              "Alpha",
+              "Bravo",
+              "Charlie",
+              "Delta"
+            ]
+          },
+          {
+            "lambda": 1.0,
+            "cost_usd": 0.0,
+            "worst_case_mw": 0.0,
+            "expected_mw": 0.0,
+            "committed_mw": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "names": [
+              "Alpha",
+              "Bravo",
+              "Charlie",
+              "Delta"
+            ]
+          },
+          {
+            "lambda": 2.0,
+            "cost_usd": 0.0,
+            "worst_case_mw": 0.0,
+            "expected_mw": 0.0,
+            "committed_mw": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "names": [
+              "Alpha",
+              "Bravo",
+              "Charlie",
+              "Delta"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
