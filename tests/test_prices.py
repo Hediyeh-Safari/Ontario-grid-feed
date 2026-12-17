@@ -4,7 +4,7 @@ from datetime import date
 
 import pytest
 
-from ieso_pipeline.prices import parse_zonal_price_xml, zonal_price_url
+from ieso_pipeline.prices import find_price_file, parse_zonal_price_xml
 
 FIXTURE = """<?xml version="1.0" encoding="UTF-8"?>
 <Document docID="DAHourlyOntarioZonalPrice" xmlns="http://www.ieso.ca/schema">
@@ -23,9 +23,25 @@ FIXTURE = """<?xml version="1.0" encoding="UTF-8"?>
 """
 
 
-def test_url_uses_yyyymmdd_pattern():
-    assert zonal_price_url(date(2026, 6, 5)).endswith(
-        "/DAHourlyOntarioZonalPrice/PUB_DAHourlyOntarioZonalPrice_20260605.xml")
+LISTING = """
+<a href="PUB_DAHourlyOntarioZonalPrice_20260605.xml">x</a>
+<a href="PUB_DAHourlyOntarioZonalPrice_20260611_v1.xml">x</a>
+<a href="PUB_DAHourlyOntarioZonalPrice_20260611_v3.xml">x</a>
+<a href="PUB_DAHourlyOntarioZonalPrice_20260611_v2.xml">x</a>
+"""
+
+
+def test_listing_picks_highest_version_for_day():
+    assert find_price_file(LISTING, date(2026, 6, 11)) == "PUB_DAHourlyOntarioZonalPrice_20260611_v3.xml"
+
+
+def test_listing_accepts_unversioned_file():
+    assert find_price_file(LISTING, date(2026, 6, 5)) == "PUB_DAHourlyOntarioZonalPrice_20260605.xml"
+
+
+def test_listing_missing_day_raises():
+    with pytest.raises(FileNotFoundError):
+        find_price_file(LISTING, date(2026, 6, 1))
 
 
 def test_parser_reads_date_hours_and_prices_sorted():

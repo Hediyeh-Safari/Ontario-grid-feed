@@ -23,6 +23,7 @@ from optimization.synthetic import synthetic_contributors, synthetic_scenarios
 OUT = Path(__file__).resolve().parents[1] / "docs" / "data" / "optimization.json"
 
 
+PRICE_CAP = 300.0  # $/MWh, modelling choice for activation revenue
 PRICE_FILE = Path(__file__).resolve().parents[1] / "data" / "market" / "zonal_prices.csv"
 
 
@@ -30,6 +31,8 @@ def activation_prices() -> tuple[pd.DataFrame, str]:
     """Real IESO prices when the daily job has written them, otherwise synthetic."""
     if PRICE_FILE.exists():
         real = pd.read_csv(PRICE_FILE)
+        # Cap extreme spikes before optimizing; uncapped spikes would dominate the revenue objective.
+        real["price"] = real["price"].clip(upper=PRICE_CAP)
         real["date"] = pd.to_datetime(real["date"])
         real = real[real["date"].dt.dayofweek < 5].copy()
         real["eligible"] = real["he"].between(13, 16)

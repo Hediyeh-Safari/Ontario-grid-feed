@@ -1,14 +1,16 @@
 """Day-Ahead Hourly Ontario Zonal Price report (IESO public reports).
 
-URL pattern (from IESO public reports):
-  https://reports-public.ieso.ca/public/DAHourlyOntarioZonalPrice/PUB_DAHourlyOntarioZonalPrice_YYYYMMDD.xml
-Each file has one DeliveryDate and HourlyPriceComponents with PricingHour (1-24,
+Files live in https://reports-public.ieso.ca/public/DAHourlyOntarioZonalPrice/
+named PUB_DAHourlyOntarioZonalPrice_YYYYMMDD[_vN].xml. The version suffix can change,
+so we read the directory listing and take the highest version for each day (the same
+approach as find_latest_file in build_feed). Each file has one DeliveryDate and HourlyPriceComponents with PricingHour (1-24,
 hour ending, EST) and ZonalPrice ($/MWh). Some hours carry flagged outlier values.
 """
 
 from __future__ import annotations
 
 import xml.etree.ElementTree as ET
+import re
 from datetime import date, timedelta
 
 import pandas as pd
@@ -18,8 +20,16 @@ BASE_URL = "https://reports-public.ieso.ca/public/DAHourlyOntarioZonalPrice"
 COLUMNS = ["date", "he", "price"]
 
 
-def zonal_price_url(day: date) -> str:
-    return f"{BASE_URL}/PUB_DAHourlyOntarioZonalPrice_{day:%Y%m%d}.xml"
+def find_price_file(listing_html: str, day: date) -> str:
+    """Return the highest-version file name for `day` in a directory listing."""
+    pattern = re.compile(
+        rf"PUB_DAHourlyOntarioZonalPrice_{day:%Y%m%d}(?:_v(\d+))?\.xml")
+    candidates = {}
+    for match in pattern.finditer(listing_html):
+        candidates[int(match.group(1) or 0)] = match.group(0)
+    if not candidates:
+        raise FileNotFoundError(f"no zonal price report for {day} in the listing")
+    return candidates[max(candidates)]
 
 
 def _local(tag: str) -> str:
@@ -48,14 +58,17 @@ def parse_zonal_price_xml(text: str) -> pd.DataFrame:
 
 
 def fetch_zonal_prices(days: list[date], timeout_s: float = 30.0) -> pd.DataFrame:
-    """Download each day. Days that fail are skipped and reported in the log."""
+    """Download each day from the directory listing. Failed days are skipped and logged."""
+    listing = requests.get(BASE_URL + "/", timeout=timeout_s)
+    listing.raise_for_status()
     frames = []
     for day in days:
         try:
-            response = requests.get(zonal_price_url(day), timeout=timeout_s)
+            name = find_price_file(listing.text, day)
+            response = requests.get(f"{BASE_URL}/{name}", timeout=timeout_s)
             response.raise_for_status()
             frames.append(parse_zonal_price_xml(response.text))
-        except (requests.RequestException, ValueError, ET.ParseError) as err:
+        except (requests.RequestException, ValueError, ET.ParseError, FileNotFoundError) as err:
             print(f"skip {day}: {err}")
     if not frames:
         return pd.DataFrame(columns=COLUMNS)
