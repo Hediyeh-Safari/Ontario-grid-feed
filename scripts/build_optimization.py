@@ -59,13 +59,18 @@ def model_1() -> dict:
     schedule, info = solve_activation_schedule(
         prices, mw=7.0, max_days=2, max_hours_per_day=2,
         fixed_cost_per_day=500.0)
+    eligible = prices[prices["eligible"]].copy()
+    chosen = set(zip(schedule["date"], schedule["he"]))
+    eligible["selected"] = [(d, h) in chosen for d, h in zip(eligible["date"], eligible["he"])]
+    grid = eligible[["date", "he", "price", "selected"]].to_dict(orient="records")
     return {
         "title": "1. Activation hours",
         "question": "Which hours to activate?",
         "objective": "Maximize revenue (price x MW) minus a fixed cost per day",
         "data": source,
         "result": {"revenue_usd": round(info["objective"], 2),
-                   "schedule": schedule.to_dict(orient="records")},
+                   "schedule": schedule.to_dict(orient="records"),
+                   "grid": grid},
     }
 
 
@@ -104,7 +109,8 @@ def model_2(contrib: pd.DataFrame, target: float) -> dict:
         "result": {"cost_usd": round(info["objective"], 2),
                    "enrolled_mw": round(info["enrolled_mw"], 3),
                    "table": table[["name", "capacity_mw", "enrolled",
-                                   "share_of_enrolled"]].round(3).to_dict(orient="records")},
+                                   "share_of_enrolled"]].round(3).to_dict(orient="records"),
+                   "cap": 0.8, "target": target},
     }
 
 
@@ -166,6 +172,63 @@ def customers_section(hourly, settled) -> dict:
     }
 
 
+FORMULATIONS = {
+    "1. Activation hours": {
+        "type": "MILP (binary)",
+        "decision": "x[d,h] = 1 if hour h on day d is activated; y[d] = 1 if day d is used",
+        "objective": "maximize  sum_{d,h} price[d,h] * MW * x[d,h]  -  F * sum_d y[d]",
+        "constraints": [
+            "x[d,h] <= y[d]                    (activate only on used days)",
+            "sum_h x[d,h] <= H_max * y[d]      (at most H_max hours per day)",
+            "sum_d y[d] <= D_max               (at most D_max days)",
+            "x, y binary; only eligible hours (weekdays, HE 13-16)",
+        ],
+        "parameters": "MW = 7.0, D_max = 2, H_max = 2, F = $500/day, price capped at $300/MWh",
+        "optimizes": "Revenue from activations, net of a fixed cost per activated day",
+    },
+    "2. Contributor selection": {
+        "type": "MILP (binary)",
+        "decision": "z[i] = 1 if contributor i is enrolled",
+        "objective": "minimize  sum_i c[i] * C[i] * z[i]",
+        "constraints": [
+            "sum_i C[i] * z[i] >= T                 (reach target MW)",
+            "C[i] * z[i] <= s_max * sum_j C[j] * z[j]   for every i (concentration cap)",
+            "z binary",
+        ],
+        "parameters": "T = 1.5 MW, s_max = 0.80; C[i] = real event-hour MW, c[i] = synthetic $/MW",
+        "optimizes": "Enrollment cost for a target MW, subject to a concentration cap",
+    },
+    "3. Curtailment dispatch": {
+        "type": "LP (continuous)",
+        "decision": "q[i,h] = MW curtailed by contributor i in hour h",
+        "objective": "minimize  sum_{i,h} k[i] * q[i,h]",
+        "constraints": [
+            "sum_i q[i,h] >= R[h]                  (hourly requirement)",
+            "0 <= q[i,h] <= Q[i]                   (capacity)",
+            "|q[i,h] - q[i,h-1]| <= r[i]           (ramp limit between hours)",
+        ],
+        "parameters": "R[h] = 80% of real resource curtailment; Q[i] = real peak curtailment; k[i] synthetic $/MW-h; r[i] synthetic",
+        "optimizes": "Disruption cost of delivering the hourly requirement, respecting ramp limits",
+    },
+    "4. Robust commitment": {
+        "type": "LP (continuous)",
+        "decision": "r[i] = committed MW for customer i; z = worst-case delivered MW (free variable)",
+        "objective": "maximize  z  -  lambda * sum_i c[i] * r[i]",
+        "constraints": [
+            "z <= sum_i a[i,s] * r[i]   for every scenario s (worst-case delivery)",
+            "0 <= r[i] <= C[i]          (cannot commit more than capacity)",
+        ],
+        "parameters": "a[i,s] = real delivery share in event hour s (curtailment / customer average); c[i] synthetic; lambda in {0, 0.25, 0.5, 1, 2}",
+        "optimizes": "Worst-case delivered MW, traded against commitment cost through lambda",
+    },
+}
+
+
+def add_formulations(models: list[dict]) -> None:
+    for m in models:
+        m.update(FORMULATIONS[m["title"]])
+
+
 def main() -> None:
     hourly, settled = customer_settlement()
     contrib = real_contributors(settled)
@@ -175,6 +238,7 @@ def main() -> None:
         "customers": customers_section(hourly, settled),
         "models": [model_1(), model_2(contrib, 1.5), model_3(contrib, settled), model_4(contrib, settled)],
     }
+    add_formulations(payload["models"])
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(payload, indent=2), encoding="utf-8")
     print(f"wrote {OUT} with {len(payload['models'])} models")
