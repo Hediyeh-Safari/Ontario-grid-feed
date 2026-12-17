@@ -19,6 +19,12 @@ from optimization import (
     solve_curtailment_dispatch,
 )
 from optimization.synthetic import synthetic_contributors, synthetic_scenarios
+from settlement.baseline import settle
+from settlement.loaders import load_hourly_customers
+from datetime import date as _date
+
+DATA_DIR = Path(__file__).resolve().parents[1] / "data" / "customers"
+EVENT = _date(2026, 6, 3)
 
 OUT = Path(__file__).resolve().parents[1] / "docs" / "data" / "optimization.json"
 
@@ -63,14 +69,38 @@ def model_1() -> dict:
     }
 
 
-def model_2() -> dict:
-    table, info = select_contributors(
-        synthetic_contributors(), target_mw=2.5, max_share=0.6)
+def customer_settlement():
+    hourly = load_hourly_customers(DATA_DIR)
+    hourly["date"] = hourly["date"].dt.date
+    hourly["RES"] = hourly[["A", "B", "C", "D"]].sum(axis=1, min_count=4)
+    out = {}
+    for col in ["RES", "A", "B", "C", "D"]:
+        st = settle(hourly, col, EVENT)
+        out[col] = st
+    return hourly, out
+
+
+def real_contributors(settled) -> pd.DataFrame:
+    """Real event-hour curtailment (MW) per customer; costs stay synthetic."""
+    syn = synthetic_contributors().set_index("name")
+    rows = []
+    for name, key in [("Alpha", "A"), ("Bravo", "B"), ("Charlie", "C"), ("Delta", "D")]:
+        mw = settled[key].table["curtailment_kw"].mean() / 1000
+        rows.append({"name": name, "customer": key, "capacity_mw": round(mw, 4),
+                     "cost_per_mw": syn.loc[name, "cost_per_mw"],
+                     "cost_per_mw_hour": syn.loc[name, "cost_per_mw_hour"],
+                     "max_mw": round(settled[key].table["curtailment_kw"].max() / 1000, 4),
+                     "ramp_mw_per_hour": syn.loc[name, "ramp_mw_per_hour"]})
+    return pd.DataFrame(rows)
+
+
+def model_2(contrib: pd.DataFrame, target: float) -> dict:
+    table, info = select_contributors(contrib, target_mw=target, max_share=0.8)
     return {
         "title": "2. Contributor selection",
         "question": "Which contributors to enroll?",
-        "objective": "Minimize enrollment cost to reach 2.5 MW, max 60% share each",
-        "data": "synthetic contributors",
+        "objective": f"Minimize enrollment cost to reach {target} MW, max 80% share per customer (60% is infeasible for this portfolio)",
+        "data": "real event-hour MW from customers A-D; costs synthetic",
         "result": {"cost_usd": round(info["objective"], 2),
                    "enrolled_mw": round(info["enrolled_mw"], 3),
                    "table": table[["name", "capacity_mw", "enrolled",
@@ -78,23 +108,32 @@ def model_2() -> dict:
     }
 
 
-def model_3() -> dict:
-    required = [round(5 * f, 2) for f in (0.6, 0.9, 1.0, 1.0, 0.8, 0.5)]
-    table, info = solve_curtailment_dispatch(
-        synthetic_contributors(), required, [13, 14, 15, 16, 17, 18])
+def model_3(contrib: pd.DataFrame, settled) -> dict:
+    res = settled["RES"].table["curtailment_kw"].to_numpy() / 1000
+    required = [round(0.8 * v, 4) for v in res]
+    hours = settled["RES"].table["he"].tolist()
+    table, info = solve_curtailment_dispatch(contrib, required, hours)
     return {
         "title": "3. Curtailment dispatch",
         "question": "How much should each contributor curtail each hour?",
         "objective": "Minimize disruption cost, with capacity and ramp limits",
-        "data": "synthetic contributors",
+        "data": "required = 80% of the real resource curtailment; capacities from customers A-D; costs synthetic",
         "result": {"cost_usd": round(info["objective"], 2),
                    "table": table.to_dict(orient="records")},
     }
 
 
-def model_4() -> dict:
-    base = synthetic_contributors()[["name", "capacity_mw", "cost_per_mw"]]
-    scen = synthetic_scenarios(list(base["name"]))
+def model_4(contrib: pd.DataFrame, settled) -> dict:
+    base = contrib[["name", "capacity_mw", "cost_per_mw"]]
+    # Scenarios = the four real event hours; delivery share relative to each customer's average.
+    rows = []
+    for he_idx in range(4):
+        for key, name in [("A", "Alpha"), ("B", "Bravo"), ("C", "Charlie"), ("D", "Delta")]:
+            t = settled[key].table["curtailment_kw"].to_numpy()
+            rows.append({"scenario": f"HE{settled[key].table['he'].iloc[he_idx]}",
+                         "prob": 0.25, "name": name,
+                         "factor": round(float(t[he_idx] / t.mean()), 4)})
+    scen = pd.DataFrame(rows)
     sweep = []
     for lam in [0.0, 0.25, 0.5, 1.0, 2.0]:
         table, info = solve_commitment(base, scen, lam=lam, mode="worst")
@@ -108,16 +147,33 @@ def model_4() -> dict:
         "title": "4. Robust commitment",
         "question": "What to commit when delivery is uncertain?",
         "objective": "Maximize worst-case delivered MW minus lambda x cost",
-        "data": "synthetic contributors and scenarios",
+        "data": "scenarios = the four real event hours; costs synthetic",
         "result": {"sweep": sweep},
     }
 
 
+def customers_section(hourly, settled) -> dict:
+    event = hourly[hourly["date"] == EVENT]
+    def block(key):
+        t = settled[key].table
+        return {"raw_idaf": round(settled[key].raw_idaf, 4),
+                "applied_idaf": round(settled[key].applied_idaf, 4),
+                "hours": t.round(3).to_dict(orient="records")}
+    return {
+        "event_date": str(EVENT),
+        "event_day_kwh": event.drop(columns=["date"]).round(3).to_dict(orient="records"),
+        "settlement": {k: block(k) for k in ["RES", "A", "B", "C", "D"]},
+    }
+
+
 def main() -> None:
+    hourly, settled = customer_settlement()
+    contrib = real_contributors(settled)
     payload = {
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "note": "Models solved with Pyomo and HiGHS. Contributor data is synthetic.",
-        "models": [model_1(), model_2(), model_3(), model_4()],
+        "note": "Models solved with Pyomo and HiGHS. Customer A-D data is real meter data; costs are synthetic.",
+        "customers": customers_section(hourly, settled),
+        "models": [model_1(), model_2(contrib, 1.5), model_3(contrib, settled), model_4(contrib, settled)],
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(payload, indent=2), encoding="utf-8")

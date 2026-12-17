@@ -35,6 +35,16 @@
   .legend{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font-size:12px;margin-top:6px}
   .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
   .empty{padding:40px;color:var(--muted)}
+  .nav{display:flex;gap:6px;padding:0 28px}
+  .nav a{color:var(--muted);text-decoration:none;font-size:13px;border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+  .nav a:hover{color:var(--cyan);border-color:var(--cyan)}
+  .sec-title{padding:26px 28px 0;font-size:20px;margin:0}
+  .sec-sub{padding:4px 28px 0;color:var(--muted);font-size:13px}
+  table.t{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}
+  table.t th,table.t td{text-align:right;padding:5px 6px;border-bottom:1px solid var(--line)}
+  table.t th:first-child,table.t td:first-child{text-align:left}
+  .tag{display:inline-block;font-size:11px;color:#8a4b00;background:#fff4e0;border-radius:6px;padding:2px 6px;margin:4px 0 6px}
+  .ctrl{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--muted);margin:6px 0 10px;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -46,8 +56,19 @@
   <select id="daySel" aria-label="Choose day"></select>
 </header>
 
+<nav class="nav"><a href="#market">Market</a><a href="#customers">Customers A–D</a><a href="#models">Optimization models</a></nav>
+
 <div class="kpis" id="kpis"></div>
+<h2 class="sec-title" id="market">Market</h2>
 <main class="grid" id="grid"></main>
+
+<h2 class="sec-title" id="customers">Customers A–D: settlement on the June 3 event</h2>
+<div class="sec-sub" id="custMeta">Loading…</div>
+<section class="grid" id="custGrid"></section>
+
+<h2 class="sec-title" id="models">Optimization models</h2>
+<div class="sec-sub">Four models, each with its own objective. Solved daily with Pyomo and HiGHS; results are in data/optimization.json.</div>
+<section class="grid" id="optGrid"></section>
 
 <script>
 const FUELS = ["nuclear","gas","hydro","wind","solar","biofuel","other"];
@@ -290,5 +311,89 @@ main().catch(err => {
   document.getElementById("meta").textContent = "Could not load data: " + err.message;
 });
 </script>
+<script>
+// Optimization sections (customers A-D settlement and the four models)
+(async function () {
+  const el2 = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; };
+  const fmt = v => Number(v).toLocaleString(undefined, {maximumFractionDigits: 2});
+  let data;
+  try {
+    const r = await fetch("data/optimization.json");
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    data = await r.json();
+  } catch (err) {
+    document.getElementById("custMeta").textContent = "Could not load optimization.json: " + err.message;
+    return;
+  }
+  // Customers
+  const cs = data.customers;
+  document.getElementById("custMeta").textContent =
+    `Event ${cs.event_date} · IDAF is computed from hours 9–11 EST and capped to [0.8, 1.2] · ${data.generated_at}`;
+  const cg = document.getElementById("custGrid");
+  const labels = {RES: "Resource (sum of A–D)", A: "Customer A", B: "Customer B", C: "Customer C", D: "Customer D"};
+  Object.keys(labels).forEach(k => {
+    const s = cs.settlement[k];
+    const rows = s.hours.map(h => `<tr><td>HE ${h.he}</td><td>${fmt(h.std_baseline_kwh)}</td><td>${fmt(h.final_baseline_kwh)}</td><td>${fmt(h.actual_kwh)}</td><td>${fmt(h.curtailment_kw)}</td></tr>`).join("");
+    cg.appendChild(el2("div", "card",
+      `<h2>${labels[k]}</h2><p>Raw IDAF ${s.raw_idaf} · applied ${s.applied_idaf}</p>
+       <table class="t"><tr><th>Hour</th><th>Std baseline (kWh)</th><th>Final baseline (kWh)</th><th>Actual (kWh)</th><th>Curtailment (kW)</th></tr>${rows}</table>`));
+  });
+
+  // Models
+  const og = document.getElementById("optGrid");
+  const [m1, m2, m3, m4] = data.models;
+  const head = m => `<h2>${m.title}</h2><p>${m.question}<br><b>Objective:</b> ${m.objective}</p><span class="tag">Data: ${m.data}</span>`;
+
+  // Model 1
+  let c = el2("div", "card", head(m1) + `<div class="plot" id="p1"></div>`);
+  og.appendChild(c);
+  Plotly.newPlot("p1", [{type: "bar", x: m1.result.schedule.map(r => `${r.date} HE${r.he}`),
+    y: m1.result.schedule.map(r => r.revenue), marker: {color: "#22d3ee"}}],
+    {paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)", font: {color: "#e6edf7"},
+     margin: {t: 10}, yaxis: {title: "Revenue ($)"}}, {displayModeBar: false});
+  c.appendChild(el2("p", null, `Total revenue: $${fmt(m1.result.revenue_usd)}`));
+
+  // Model 2
+  c = el2("div", "card", head(m2));
+  const t2 = m2.result.table.map(r => `<tr><td>${r.name}</td><td>${fmt(r.capacity_mw)}</td><td>${r.enrolled ? "yes" : "no"}</td><td>${fmt(r.share_of_enrolled * 100)}%</td></tr>`).join("");
+  c.appendChild(el2("div", null, `<table class="t"><tr><th>Contributor</th><th>MW</th><th>Enrolled</th><th>Share</th></tr>${t2}</table>`));
+  c.appendChild(el2("p", null, `Cost $${fmt(m2.result.cost_usd)} for ${fmt(m2.result.enrolled_mw)} MW`));
+  og.appendChild(c);
+
+  // Model 3
+  c = el2("div", "card", head(m3) + `<div class="plot" id="p3"></div>`);
+  og.appendChild(c);
+  const t3 = m3.result.table;
+  const names3 = Object.keys(t3[0]).filter(k => !["hour", "required_mw"].includes(k));
+  const x3 = t3.map(r => `HE${r.hour}`);
+  Plotly.newPlot("p3", names3.map(n => ({type: "bar", name: n, x: x3, y: t3.map(r => r[n])}))
+    .concat([{type: "scatter", mode: "lines+markers", name: "Required", x: x3, y: t3.map(r => r.required_mw),
+              line: {color: "#ffffff", dash: "dot"}}]),
+    {barmode: "stack", paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)", font: {color: "#e6edf7"},
+     margin: {t: 10}, yaxis: {title: "MW"}}, {displayModeBar: false});
+  c.appendChild(el2("p", null, `Disruption cost $${fmt(m3.result.cost_usd)}`));
+
+  // Model 4 with a λ selector
+  const sweep = m4.result.sweep;
+  c = el2("div", "card", head(m4) +
+    `<div class="ctrl">λ <select id="lamSel">${sweep.map((r, i) => `<option value="${i}">${r.lambda}</option>`).join("")}</select></div>
+     <div class="plot" id="p4"></div><div id="tb4"></div>`);
+  og.appendChild(c);
+  const drawLam = i => {
+    const r = sweep[i];
+    document.getElementById("tb4").innerHTML =
+      `<table class="t"><tr><th>Customer</th><th>Committed MW</th></tr>` +
+      r.names.map((n, j) => `<tr><td>${n}</td><td>${fmt(r.committed_mw[j])}</td></tr>`).join("") +
+      `</table><p>Cost $${fmt(r.cost_usd)} · worst-case ${fmt(r.worst_case_mw)} MW · expected ${fmt(r.expected_mw)} MW</p>`;
+  };
+  Plotly.newPlot("p4", [{type: "scatter", mode: "lines+markers+text", x: sweep.map(r => r.cost_usd),
+    y: sweep.map(r => r.worst_case_mw), text: sweep.map(r => "λ=" + r.lambda), textposition: "top center"}],
+    {paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)", font: {color: "#e6edf7"}, margin: {t: 10},
+     xaxis: {title: "Commitment cost ($)"}, yaxis: {title: "Worst-case delivered (MW)"}}, {displayModeBar: false});
+  document.getElementById("lamSel").addEventListener("change", e => drawLam(+e.target.value));
+  drawLam(0);
+})();
+</script>
+
 </body>
 </html>

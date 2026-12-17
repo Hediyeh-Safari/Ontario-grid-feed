@@ -1,6 +1,375 @@
 {
-  "generated_at": "2026-12-17T22:16:01+00:00",
-  "note": "Models solved with Pyomo and HiGHS. Contributor data is synthetic.",
+  "generated_at": "2026-12-17T22:20:58+00:00",
+  "note": "Models solved with Pyomo and HiGHS. Customer A-D data is real meter data; costs are synthetic.",
+  "customers": {
+    "event_date": "2026-06-03",
+    "event_day_kwh": [
+      {
+        "he": 1,
+        "A": 4753.707,
+        "B": 1265.04,
+        "C": 650.16,
+        "D": 762.189,
+        "RES": 7431.096
+      },
+      {
+        "he": 2,
+        "A": 4768.681,
+        "B": 1176.56,
+        "C": 599.16,
+        "D": 830.716,
+        "RES": 7375.117
+      },
+      {
+        "he": 3,
+        "A": 4768.103,
+        "B": 1213.38,
+        "C": 651.42,
+        "D": 836.485,
+        "RES": 7469.388
+      },
+      {
+        "he": 4,
+        "A": 4693.481,
+        "B": 1201.9,
+        "C": 666.06,
+        "D": 913.711,
+        "RES": 7475.152
+      },
+      {
+        "he": 5,
+        "A": 4697.895,
+        "B": 960.54,
+        "C": 621.12,
+        "D": 1057.66,
+        "RES": 7337.215
+      },
+      {
+        "he": 6,
+        "A": 4771.611,
+        "B": 1060.5,
+        "C": 703.68,
+        "D": 985.568,
+        "RES": 7521.359
+      },
+      {
+        "he": 7,
+        "A": 4834.67,
+        "B": 923.58,
+        "C": 682.14,
+        "D": 922.4,
+        "RES": 7362.79
+      },
+      {
+        "he": 8,
+        "A": 4886.827,
+        "B": 1061.06,
+        "C": 751.56,
+        "D": 829.544,
+        "RES": 7528.991
+      },
+      {
+        "he": 9,
+        "A": 5330.456,
+        "B": 1155.0,
+        "C": 674.94,
+        "D": 776.07,
+        "RES": 7936.466
+      },
+      {
+        "he": 10,
+        "A": 5546.461,
+        "B": 1114.82,
+        "C": 814.86,
+        "D": 736.741,
+        "RES": 8212.882
+      },
+      {
+        "he": 11,
+        "A": 5436.091,
+        "B": 1027.74,
+        "C": 793.02,
+        "D": 685.401,
+        "RES": 7942.252
+      },
+      {
+        "he": 12,
+        "A": 1789.319,
+        "B": 87.64,
+        "C": 630.84,
+        "D": 566.685,
+        "RES": 3074.484
+      },
+      {
+        "he": 13,
+        "A": 180.955,
+        "B": 104.16,
+        "C": 363.3,
+        "D": 444.64,
+        "RES": 1093.055
+      },
+      {
+        "he": 14,
+        "A": 170.752,
+        "B": 116.06,
+        "C": 348.42,
+        "D": 511.729,
+        "RES": 1146.961
+      },
+      {
+        "he": 15,
+        "A": 170.97,
+        "B": 547.96,
+        "C": 331.44,
+        "D": 617.557,
+        "RES": 1667.927
+      },
+      {
+        "he": 16,
+        "A": 173.705,
+        "B": 98.42,
+        "C": 344.82,
+        "D": 671.581,
+        "RES": 1288.526
+      },
+      {
+        "he": 17,
+        "A": 776.369,
+        "B": 155.26,
+        "C": 580.02,
+        "D": 870.21,
+        "RES": 2381.859
+      },
+      {
+        "he": 18,
+        "A": 1369.368,
+        "B": 141.26,
+        "C": 709.38,
+        "D": 1059.58,
+        "RES": 3279.588
+      },
+      {
+        "he": 19,
+        "A": 2013.142,
+        "B": 510.44,
+        "C": 681.66,
+        "D": 1104.11,
+        "RES": 4309.352
+      },
+      {
+        "he": 20,
+        "A": 2580.469,
+        "B": 1299.34,
+        "C": 514.56,
+        "D": 1043.09,
+        "RES": 5437.459
+      },
+      {
+        "he": 21,
+        "A": 2987.626,
+        "B": 1320.62,
+        "C": 760.02,
+        "D": 939.311,
+        "RES": 6007.577
+      },
+      {
+        "he": 22,
+        "A": 3228.105,
+        "B": 1358.7,
+        "C": 688.14,
+        "D": 902.536,
+        "RES": 6177.481
+      },
+      {
+        "he": 23,
+        "A": 3325.704,
+        "B": 1233.26,
+        "C": 637.26,
+        "D": 788.824,
+        "RES": 5985.048
+      },
+      {
+        "he": 24,
+        "A": 3568.914,
+        "B": 1241.1,
+        "C": 713.76,
+        "D": 793.71,
+        "RES": 6317.484
+      }
+    ],
+    "settlement": {
+      "RES": {
+        "raw_idaf": 1.1115,
+        "applied_idaf": 1.1115,
+        "hours": [
+          {
+            "he": 13,
+            "std_baseline_kwh": 7483.05,
+            "final_baseline_kwh": 8317.088,
+            "actual_kwh": 1093.055,
+            "curtailment_kw": 7224.033
+          },
+          {
+            "he": 14,
+            "std_baseline_kwh": 7457.228,
+            "final_baseline_kwh": 8288.388,
+            "actual_kwh": 1146.961,
+            "curtailment_kw": 7141.427
+          },
+          {
+            "he": 15,
+            "std_baseline_kwh": 7289.149,
+            "final_baseline_kwh": 8101.575,
+            "actual_kwh": 1667.927,
+            "curtailment_kw": 6433.648
+          },
+          {
+            "he": 16,
+            "std_baseline_kwh": 7686.178,
+            "final_baseline_kwh": 8542.856,
+            "actual_kwh": 1288.526,
+            "curtailment_kw": 7254.33
+          }
+        ]
+      },
+      "A": {
+        "raw_idaf": 1.1345,
+        "applied_idaf": 1.1345,
+        "hours": [
+          {
+            "he": 13,
+            "std_baseline_kwh": 4887.504,
+            "final_baseline_kwh": 5544.638,
+            "actual_kwh": 180.955,
+            "curtailment_kw": 5363.683
+          },
+          {
+            "he": 14,
+            "std_baseline_kwh": 4865.819,
+            "final_baseline_kwh": 5520.037,
+            "actual_kwh": 170.752,
+            "curtailment_kw": 5349.285
+          },
+          {
+            "he": 15,
+            "std_baseline_kwh": 4777.681,
+            "final_baseline_kwh": 5420.049,
+            "actual_kwh": 170.97,
+            "curtailment_kw": 5249.079
+          },
+          {
+            "he": 16,
+            "std_baseline_kwh": 4823.983,
+            "final_baseline_kwh": 5472.576,
+            "actual_kwh": 173.705,
+            "curtailment_kw": 5298.871
+          }
+        ]
+      },
+      "B": {
+        "raw_idaf": 1.1125,
+        "applied_idaf": 1.1125,
+        "hours": [
+          {
+            "he": 13,
+            "std_baseline_kwh": 1159.676,
+            "final_baseline_kwh": 1290.144,
+            "actual_kwh": 104.16,
+            "curtailment_kw": 1185.984
+          },
+          {
+            "he": 14,
+            "std_baseline_kwh": 1174.964,
+            "final_baseline_kwh": 1307.152,
+            "actual_kwh": 116.06,
+            "curtailment_kw": 1191.092
+          },
+          {
+            "he": 15,
+            "std_baseline_kwh": 1090.385,
+            "final_baseline_kwh": 1213.058,
+            "actual_kwh": 547.96,
+            "curtailment_kw": 665.098
+          },
+          {
+            "he": 16,
+            "std_baseline_kwh": 1253.551,
+            "final_baseline_kwh": 1394.58,
+            "actual_kwh": 98.42,
+            "curtailment_kw": 1296.16
+          }
+        ]
+      },
+      "C": {
+        "raw_idaf": 0.9764,
+        "applied_idaf": 0.9764,
+        "hours": [
+          {
+            "he": 13,
+            "std_baseline_kwh": 817.704,
+            "final_baseline_kwh": 798.379,
+            "actual_kwh": 363.3,
+            "curtailment_kw": 435.079
+          },
+          {
+            "he": 14,
+            "std_baseline_kwh": 734.952,
+            "final_baseline_kwh": 717.583,
+            "actual_kwh": 348.42,
+            "curtailment_kw": 369.163
+          },
+          {
+            "he": 15,
+            "std_baseline_kwh": 688.26,
+            "final_baseline_kwh": 671.994,
+            "actual_kwh": 331.44,
+            "curtailment_kw": 340.554
+          },
+          {
+            "he": 16,
+            "std_baseline_kwh": 775.3,
+            "final_baseline_kwh": 756.977,
+            "actual_kwh": 344.82,
+            "curtailment_kw": 412.157
+          }
+        ]
+      },
+      "D": {
+        "raw_idaf": 0.9483,
+        "applied_idaf": 0.9483,
+        "hours": [
+          {
+            "he": 13,
+            "std_baseline_kwh": 732.399,
+            "final_baseline_kwh": 694.551,
+            "actual_kwh": 444.64,
+            "curtailment_kw": 249.911
+          },
+          {
+            "he": 14,
+            "std_baseline_kwh": 771.107,
+            "final_baseline_kwh": 731.258,
+            "actual_kwh": 511.729,
+            "curtailment_kw": 219.529
+          },
+          {
+            "he": 15,
+            "std_baseline_kwh": 810.875,
+            "final_baseline_kwh": 768.971,
+            "actual_kwh": 617.557,
+            "curtailment_kw": 151.414
+          },
+          {
+            "he": 16,
+            "std_baseline_kwh": 910.448,
+            "final_baseline_kwh": 863.398,
+            "actual_kwh": 671.581,
+            "curtailment_kw": 191.817
+          }
+        ]
+      }
+    }
+  },
   "models": [
     {
       "title": "1. Activation hours",
@@ -40,35 +409,35 @@
     {
       "title": "2. Contributor selection",
       "question": "Which contributors to enroll?",
-      "objective": "Minimize enrollment cost to reach 2.5 MW, max 60% share each",
-      "data": "synthetic contributors",
+      "objective": "Minimize enrollment cost to reach 1.5 MW, max 80% share per customer (60% is infeasible for this portfolio)",
+      "data": "real event-hour MW from customers A-D; costs synthetic",
       "result": {
-        "cost_usd": 3.63,
-        "enrolled_mw": 2.7,
+        "cost_usd": 2.31,
+        "enrolled_mw": 1.677,
         "table": [
           {
             "name": "Alpha",
-            "capacity_mw": 5.0,
+            "capacity_mw": 5.315,
             "enrolled": false,
             "share_of_enrolled": 0.0
           },
           {
             "name": "Bravo",
-            "capacity_mw": 1.5,
+            "capacity_mw": 1.085,
             "enrolled": true,
-            "share_of_enrolled": 0.556
+            "share_of_enrolled": 0.647
           },
           {
             "name": "Charlie",
-            "capacity_mw": 0.9,
+            "capacity_mw": 0.389,
             "enrolled": true,
-            "share_of_enrolled": 0.333
+            "share_of_enrolled": 0.232
           },
           {
             "name": "Delta",
-            "capacity_mw": 0.3,
+            "capacity_mw": 0.203,
             "enrolled": true,
-            "share_of_enrolled": 0.111
+            "share_of_enrolled": 0.121
           }
         ]
       }
@@ -77,56 +446,40 @@
       "title": "3. Curtailment dispatch",
       "question": "How much should each contributor curtail each hour?",
       "objective": "Minimize disruption cost, with capacity and ramp limits",
-      "data": "synthetic contributors",
+      "data": "required = 80% of the real resource curtailment; capacities from customers A-D; costs synthetic",
       "result": {
-        "cost_usd": 69.3,
+        "cost_usd": 66.46,
         "table": [
           {
             "hour": 13,
-            "required_mw": 3.0,
-            "Alpha": 2.1,
+            "required_mw": 5.7792,
+            "Alpha": 5.3441,
             "Bravo": 0.0,
-            "Charlie": 0.9,
+            "Charlie": 0.4351,
             "Delta": 0.0
           },
           {
             "hour": 14,
-            "required_mw": 4.5,
-            "Alpha": 3.6,
+            "required_mw": 5.7131,
+            "Alpha": 5.278,
             "Bravo": 0.0,
-            "Charlie": 0.9,
+            "Charlie": 0.4351,
             "Delta": 0.0
           },
           {
             "hour": 15,
-            "required_mw": 5.0,
-            "Alpha": 4.1,
+            "required_mw": 5.1469,
+            "Alpha": 4.7118,
             "Bravo": 0.0,
-            "Charlie": 0.9,
+            "Charlie": 0.4351,
             "Delta": 0.0
           },
           {
             "hour": 16,
-            "required_mw": 5.0,
-            "Alpha": 4.1,
-            "Bravo": 0.0,
-            "Charlie": 0.9,
-            "Delta": 0.0
-          },
-          {
-            "hour": 17,
-            "required_mw": 4.0,
-            "Alpha": 3.1,
-            "Bravo": 0.0,
-            "Charlie": 0.9,
-            "Delta": 0.0
-          },
-          {
-            "hour": 18,
-            "required_mw": 2.5,
-            "Alpha": 1.6,
-            "Bravo": 0.0,
-            "Charlie": 0.9,
+            "required_mw": 5.8035,
+            "Alpha": 5.3637,
+            "Bravo": 0.0047,
+            "Charlie": 0.4351,
             "Delta": 0.0
           }
         ]
@@ -136,19 +489,19 @@
       "title": "4. Robust commitment",
       "question": "What to commit when delivery is uncertain?",
       "objective": "Maximize worst-case delivered MW minus lambda x cost",
-      "data": "synthetic contributors and scenarios",
+      "data": "scenarios = the four real event hours; costs synthetic",
       "result": {
         "sweep": [
           {
             "lambda": 0.0,
-            "cost_usd": 8.63,
-            "worst_case_mw": 4.382,
-            "expected_mw": 6.484,
+            "cost_usd": 7.63,
+            "worst_case_mw": 6.406,
+            "expected_mw": 6.992,
             "committed_mw": [
-              5.0,
-              1.5,
-              0.9,
-              0.3
+              5.315,
+              1.085,
+              0.389,
+              0.203
             ],
             "names": [
               "Alpha",
@@ -159,14 +512,14 @@
           },
           {
             "lambda": 0.25,
-            "cost_usd": 8.63,
-            "worst_case_mw": 4.382,
-            "expected_mw": 6.484,
+            "cost_usd": 7.63,
+            "worst_case_mw": 6.406,
+            "expected_mw": 6.992,
             "committed_mw": [
-              5.0,
-              1.5,
-              0.9,
-              0.3
+              5.315,
+              1.085,
+              0.389,
+              0.203
             ],
             "names": [
               "Alpha",
@@ -177,13 +530,13 @@
           },
           {
             "lambda": 0.5,
-            "cost_usd": 5.0,
-            "worst_case_mw": 2.9,
-            "expected_mw": 4.175,
+            "cost_usd": 5.74,
+            "worst_case_mw": 5.59,
+            "expected_mw": 5.704,
             "committed_mw": [
-              5.0,
+              5.315,
               0.0,
-              0.0,
+              0.389,
               0.0
             ],
             "names": [
