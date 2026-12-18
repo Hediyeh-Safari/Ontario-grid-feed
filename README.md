@@ -1,5 +1,7 @@
 # GridFlex
 
+![GridFlex banner](docs/banner.svg)
+
 **Demand-response decision platform for Ontario.** Live dashboard: https://hediyeh-safari.github.io/Ontario-grid-feed/
 
 GridFlex combines public IESO grid data, the IESO settlement rules for a demand-response event, four optimization models, and a nested decision tree into one platform. It answers three questions for a portfolio of four customers (A to D): did the June 3, 2026 event deliver, which hours and customers are worth activating, and how do those answers change with the time window?

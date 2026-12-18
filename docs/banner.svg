@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-labelledby="bt bd">
+  <title id="bt">GridFlex</title>
+  <desc id="bd">Demand-response optimization for Ontario electricity markets: a stylised load curve, activation blocks and a 3D bar set.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#070b14"/><stop offset="1" stop-color="#17306e"/></linearGradient>
+    <linearGradient id="curve" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
+  </defs>
+  <rect width="1200" height="300" fill="url(#bg)"/>
+  <g stroke="#1d2a40" stroke-width="1">
+    <line x1="0" y1="60" x2="1200" y2="60"/><line x1="0" y1="120" x2="1200" y2="120"/><line x1="0" y1="180" x2="1200" y2="180"/><line x1="0" y1="240" x2="1200" y2="240"/>
+  </g>
+  <g fill="#22d3ee" fill-opacity="0.18">
+    <rect x="760" y="170" width="46" height="110"/><rect x="820" y="130" width="46" height="150"/><rect x="880" y="100" width="46" height="180"/><rect x="940" y="150" width="46" height="130"/><rect x="1000" y="190" width="46" height="90"/><rect x="1060" y="120" width="46" height="160"/>
+  </g>
+  <path d="M0 210 C120 190 180 240 260 200 S420 120 500 160 S640 230 720 170 S880 90 960 130 S1120 200 1200 150" fill="none" stroke="url(#curve)" stroke-width="4"/>
+  <text x="60" y="130" font-family="Inter,system-ui,sans-serif" font-size="72" font-weight="600" fill="#e6edf7">GridFlex</text>
+  <text x="62" y="178" font-family="Inter,system-ui,sans-serif" font-size="24" fill="#a9b6cc">Demand-response optimization for Ontario electricity markets</text>
+  <text x="62" y="218" font-family="Inter,system-ui,sans-serif" font-size="18" fill="#7d8ba5">IESO data · settlement · four optimization models · nested decision tree</text>
+</svg>
