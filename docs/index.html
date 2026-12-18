@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ontario Grid Feed</title>
+<title>Ontario Grid Feed and Demand-Response Platform</title>
 <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
 <style>
   :root{--line:#1d2a40;--ink:#e6edf7;--muted:#7d8ba5;--cyan:#22d3ee}
@@ -70,7 +70,19 @@
   <select id="daySel" aria-label="Choose day"></select>
 </header>
 
-<nav class="nav"><a href="#market">Market</a><a href="#customers">Customers A–D</a><a href="#models">Optimization models</a></nav>
+<section class="kpis" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))" aria-label="About this site">
+  <div class="kpi" style="text-align:left">
+    <span class="lbl">Project 1</span>
+    <h2 style="font-size:16px;margin:6px 0">Ontario Grid Feed</h2>
+    <span>Daily supply and demand for Ontario from IESO public reports: power flow, market vs Ontario demand, duck curve and generation mix. Refreshed every day by GitHub Actions.</span>
+  </div>
+  <div class="kpi" style="text-align:left">
+    <span class="lbl">Project 2</span>
+    <h2 style="font-size:16px;margin:6px 0">Demand-Response Optimization Platform</h2>
+    <span>Settles the June 3, 2026 demand-response event for four customers (A to D), compares four optimization models with different objectives, and shows a nested decision tree from a 3-day window down to 1-hour slots. Tree prices are real IESO day-ahead prices for a shifted scenario (16 to 18 November 2026). Contributor costs are synthetic.</span>
+  </div>
+</section>
+<nav class="nav"><a href="#market">Market</a><a href="#customers">Customers A–D</a><a href="#models">Optimization models</a><a href="#tree">Decision tree</a></nav>
 
 <div class="kpis" id="kpis"></div>
 <h2 class="sec-title" id="market">Market</h2>
