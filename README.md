@@ -1,15 +1,40 @@
-# Ontario Grid Feed
+# GridFlex
 
-🔗 **Live dashboard:** https://hediyeh-safari.github.io/Ontario-grid-feed/
+![GridFlex banner](docs/banner.svg)
 
-This repository holds two projects. Both use public IESO data and both are shown on the same dashboard page.
+**Demand-response decision platform for Ontario.** Live dashboard: https://hediyeh-safari.github.io/Ontario-grid-feed/
 
-1. **Ontario Grid Feed** (the original project): a daily view of Ontario's electricity supply and demand.
-2. **Demand-Response Optimization Platform** (the new project): a settlement check and decision tools for a demand-response event involving four customers.
+GridFlex combines public IESO grid data, the IESO settlement rules for a demand-response event, four optimization models, and a nested decision tree into one platform. It answers three questions for a portfolio of four customers (A to D): did the June 3, 2026 event deliver, which hours and customers are worth activating, and how do those answers change with the time window?
 
----
+## Why it exists
 
-## Project 1: Ontario Grid Feed
+Ontario pays customers to reduce electricity use when the grid is tight. That payment is only worth something when the right hours and customers are chosen and the settlement is correct. GridFlex makes both checkable: every number traces back to a source file, and the synthetic parts are labelled.
+
+## How it works
+
+```
+IESO data  ->  Settlement  ->  Four models  ->  Decision tree  ->  Decision
+(demand, fuel,  (baseline,     (MILP and LP,    (3 days to       (which hours,
+ prices)         IDAF,          Pyomo, HiGHS)    1 hour)          which customers)
+                 curtailment)
+```
+
+1. **Data:** IESO demand, fuel and day-ahead zonal price reports, and customer consumption files.
+2. **Settlement:** the High 15 of 20 baseline, IDAF adjustment (capped to [0.8, 1.2]) and curtailment for each customer and hour.
+3. **Models:** four optimization models, each with its own objective, shown with formulation and results.
+4. **Decision tree:** a 3-day window split into single days, 8-hour, 2-hour and 1-hour blocks. Each node has the same four models.
+5. **Decision:** the dashboard shows where each model agrees or disagrees, so a person can choose.
+
+## Design system
+
+- **Look:** dark, low-glare surfaces with one accent for the main signal (cyan `#22d3ee`) and one for decisions (violet `#a78bfa`).
+- **Type:** Inter for text; all numbers carry units.
+- **Charts:** Plotly. Every chart states its data source and whether values are real or synthetic.
+- **Components:** cards, KPI tiles, formulation blocks and a 3D view for hourly curtailment.
+
+## Modules
+
+### Module A: Ontario grid feed
 
 Daily electricity data for Ontario from IESO public reports, refreshed automatically by a scheduled GitHub Actions job and published with GitHub Pages.
 
@@ -30,7 +55,8 @@ Daily electricity data for Ontario from IESO public reports, refreshed automatic
 
 ---
 
-## Project 2: Demand-Response Optimization Platform
+
+### Module B: Demand-response settlement, optimization and tree
 
 **What it is.** A demand-response program pays customers to reduce their electricity use when the grid operator asks. This platform answers three questions for a portfolio of four customers (A to D):
 
@@ -54,11 +80,11 @@ Daily electricity data for Ontario from IESO public reports, refreshed automatic
 - **Shifted scenario for the tree:** the June 1 to 3 window is mapped to 16 to 18 November 2026 by a 168-day shift, which keeps the weekday. The customer profiles are real June data, priced with November IESO prices. The tree is therefore a scenario, not a record of what customers did in November.
 - **Synthetic costs:** contributor costs in Models 2 to 4 are invented. Model 1 uses real prices, but it includes a fixed daily cost and a $300/MWh price cap; both are modelling choices.
 - **Not yet computed:** the tree shows prices at every node, but the four models have not yet been run at each node. Their slots show "not computed".
-- **Not yet merged:** this work is on the branch `feature/nested-optimization-tree` until it is reviewed and merged into `main`.
 
 ---
 
-## Optimization models
+
+### Optimization models (Module B)
 
 Four models, each with its own objective (Pyomo with the HiGHS solver).
 
