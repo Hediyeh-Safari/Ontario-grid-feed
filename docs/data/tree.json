@@ -1,0 +1,3430 @@
+{
+ "scenario": "3 consecutive weekdays, shifted to 16-18 November 2026 (see README)",
+ "prices_source": "IESO Day-Ahead Hourly Ontario Zonal Price",
+ "models_status": "not_computed",
+ "tree": {
+  "level": "window_3d",
+  "label": "2026-11-16 to 2026-11-18",
+  "hours": [
+   [
+    "2026-11-16",
+    1
+   ],
+   [
+    "2026-11-16",
+    2
+   ],
+   [
+    "2026-11-16",
+    3
+   ],
+   [
+    "2026-11-16",
+    4
+   ],
+   [
+    "2026-11-16",
+    5
+   ],
+   [
+    "2026-11-16",
+    6
+   ],
+   [
+    "2026-11-16",
+    7
+   ],
+   [
+    "2026-11-16",
+    8
+   ],
+   [
+    "2026-11-16",
+    9
+   ],
+   [
+    "2026-11-16",
+    10
+   ],
+   [
+    "2026-11-16",
+    11
+   ],
+   [
+    "2026-11-16",
+    12
+   ],
+   [
+    "2026-11-16",
+    13
+   ],
+   [
+    "2026-11-16",
+    14
+   ],
+   [
+    "2026-11-16",
+    15
+   ],
+   [
+    "2026-11-16",
+    16
+   ],
+   [
+    "2026-11-16",
+    17
+   ],
+   [
+    "2026-11-16",
+    18
+   ],
+   [
+    "2026-11-16",
+    19
+   ],
+   [
+    "2026-11-16",
+    20
+   ],
+   [
+    "2026-11-16",
+    21
+   ],
+   [
+    "2026-11-16",
+    22
+   ],
+   [
+    "2026-11-16",
+    23
+   ],
+   [
+    "2026-11-16",
+    24
+   ],
+   [
+    "2026-11-17",
+    1
+   ],
+   [
+    "2026-11-17",
+    2
+   ],
+   [
+    "2026-11-17",
+    3
+   ],
+   [
+    "2026-11-17",
+    4
+   ],
+   [
+    "2026-11-17",
+    5
+   ],
+   [
+    "2026-11-17",
+    6
+   ],
+   [
+    "2026-11-17",
+    7
+   ],
+   [
+    "2026-11-17",
+    8
+   ],
+   [
+    "2026-11-17",
+    9
+   ],
+   [
+    "2026-11-17",
+    10
+   ],
+   [
+    "2026-11-17",
+    11
+   ],
+   [
+    "2026-11-17",
+    12
+   ],
+   [
+    "2026-11-17",
+    13
+   ],
+   [
+    "2026-11-17",
+    14
+   ],
+   [
+    "2026-11-17",
+    15
+   ],
+   [
+    "2026-11-17",
+    16
+   ],
+   [
+    "2026-11-17",
+    17
+   ],
+   [
+    "2026-11-17",
+    18
+   ],
+   [
+    "2026-11-17",
+    19
+   ],
+   [
+    "2026-11-17",
+    20
+   ],
+   [
+    "2026-11-17",
+    21
+   ],
+   [
+    "2026-11-17",
+    22
+   ],
+   [
+    "2026-11-17",
+    23
+   ],
+   [
+    "2026-11-17",
+    24
+   ],
+   [
+    "2026-11-18",
+    1
+   ],
+   [
+    "2026-11-18",
+    2
+   ],
+   [
+    "2026-11-18",
+    3
+   ],
+   [
+    "2026-11-18",
+    4
+   ],
+   [
+    "2026-11-18",
+    5
+   ],
+   [
+    "2026-11-18",
+    6
+   ],
+   [
+    "2026-11-18",
+    7
+   ],
+   [
+    "2026-11-18",
+    8
+   ],
+   [
+    "2026-11-18",
+    9
+   ],
+   [
+    "2026-11-18",
+    10
+   ],
+   [
+    "2026-11-18",
+    11
+   ],
+   [
+    "2026-11-18",
+    12
+   ],
+   [
+    "2026-11-18",
+    13
+   ],
+   [
+    "2026-11-18",
+    14
+   ],
+   [
+    "2026-11-18",
+    15
+   ],
+   [
+    "2026-11-18",
+    16
+   ],
+   [
+    "2026-11-18",
+    17
+   ],
+   [
+    "2026-11-18",
+    18
+   ],
+   [
+    "2026-11-18",
+    19
+   ],
+   [
+    "2026-11-18",
+    20
+   ],
+   [
+    "2026-11-18",
+    21
+   ],
+   [
+    "2026-11-18",
+    22
+   ],
+   [
+    "2026-11-18",
+    23
+   ],
+   [
+    "2026-11-18",
+    24
+   ]
+  ],
+  "mean_price": 55.07,
+  "min_price": 33.44,
+  "max_price": 108.88,
+  "models": {
+   "model_1_activation_revenue": "not_computed",
+   "model_2_contributor_selection": "not_computed",
+   "model_3_dispatch_split": "not_computed",
+   "model_4_risk_commitment": "not_computed"
+  },
+  "children": [
+   {
+    "level": "day",
+    "label": "2026-11-16",
+    "hours": [
+     [
+      "2026-11-16",
+      1
+     ],
+     [
+      "2026-11-16",
+      2
+     ],
+     [
+      "2026-11-16",
+      3
+     ],
+     [
+      "2026-11-16",
+      4
+     ],
+     [
+      "2026-11-16",
+      5
+     ],
+     [
+      "2026-11-16",
+      6
+     ],
+     [
+      "2026-11-16",
+      7
+     ],
+     [
+      "2026-11-16",
+      8
+     ],
+     [
+      "2026-11-16",
+      9
+     ],
+     [
+      "2026-11-16",
+      10
+     ],
+     [
+      "2026-11-16",
+      11
+     ],
+     [
+      "2026-11-16",
+      12
+     ],
+     [
+      "2026-11-16",
+      13
+     ],
+     [
+      "2026-11-16",
+      14
+     ],
+     [
+      "2026-11-16",
+      15
+     ],
+     [
+      "2026-11-16",
+      16
+     ],
+     [
+      "2026-11-16",
+      17
+     ],
+     [
+      "2026-11-16",
+      18
+     ],
+     [
+      "2026-11-16",
+      19
+     ],
+     [
+      "2026-11-16",
+      20
+     ],
+     [
+      "2026-11-16",
+      21
+     ],
+     [
+      "2026-11-16",
+      22
+     ],
+     [
+      "2026-11-16",
+      23
+     ],
+     [
+      "2026-11-16",
+      24
+     ]
+    ],
+    "mean_price": 68.45,
+    "min_price": 39.04,
+    "max_price": 108.88,
+    "models": {
+     "model_1_activation_revenue": "not_computed",
+     "model_2_contributor_selection": "not_computed",
+     "model_3_dispatch_split": "not_computed",
+     "model_4_risk_commitment": "not_computed"
+    },
+    "children": [
+     {
+      "level": "block_8h",
+      "label": "2026-11-16 HE1-8",
+      "hours": [
+       [
+        "2026-11-16",
+        1
+       ],
+       [
+        "2026-11-16",
+        2
+       ],
+       [
+        "2026-11-16",
+        3
+       ],
+       [
+        "2026-11-16",
+        4
+       ],
+       [
+        "2026-11-16",
+        5
+       ],
+       [
+        "2026-11-16",
+        6
+       ],
+       [
+        "2026-11-16",
+        7
+       ],
+       [
+        "2026-11-16",
+        8
+       ]
+      ],
+      "mean_price": 62.12,
+      "min_price": 39.04,
+      "max_price": 108.88,
+      "models": {
+       "model_1_activation_revenue": "not_computed",
+       "model_2_contributor_selection": "not_computed",
+       "model_3_dispatch_split": "not_computed",
+       "model_4_risk_commitment": "not_computed"
+      },
+      "children": [
+       {
+        "level": "block_2h",
+        "label": "2026-11-16 HE1-2",
+        "hours": [
+         [
+          "2026-11-16",
+          1
+         ],
+         [
+          "2026-11-16",
+          2
+         ]
+        ],
+        "mean_price": 53.24,
+        "min_price": 48.48,
+        "max_price": 58.0,
+        "models": {
+         "model_1_activation_revenue": "not_computed",
+         "model_2_contributor_selection": "not_computed",
+         "model_3_dispatch_split": "not_computed",
+         "model_4_risk_commitment": "not_computed"
+        },
+        "children": [
+         {
+          "level": "hour",
+          "label": "2026-11-16 HE1",
+          "hours": [
+           [
+            "2026-11-16",
+            1
+           ]
+          ],
+          "mean_price": 58.0,
+          "min_price": 58.0,
+          "max_price": 58.0,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         },
+         {
+          "level": "hour",
+          "label": "2026-11-16 HE2",
+          "hours": [
+           [
+            "2026-11-16",
+            2
+           ]
+          ],
+          "mean_price": 48.48,
+          "min_price": 48.48,
+          "max_price": 48.48,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         }
+        ]
+       },
+       {
+        "level": "block_2h",
+        "label": "2026-11-16 HE3-4",
+        "hours": [
+         [
+          "2026-11-16",
+          3
+         ],
+         [
+          "2026-11-16",
+          4
+         ]
+        ],
+        "mean_price": 42.2,
+        "min_price": 39.04,
+        "max_price": 45.35,
+        "models": {
+         "model_1_activation_revenue": "not_computed",
+         "model_2_contributor_selection": "not_computed",
+         "model_3_dispatch_split": "not_computed",
+         "model_4_risk_commitment": "not_computed"
+        },
+        "children": [
+         {
+          "level": "hour",
+          "label": "2026-11-16 HE3",
+          "hours": [
+           [
+            "2026-11-16",
+            3
+           ]
+          ],
+          "mean_price": 45.35,
+          "min_price": 45.35,
+          "max_price": 45.35,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         },
+         {
+          "level": "hour",
+          "label": "2026-11-16 HE4",
+          "hours": [
+           [
+            "2026-11-16",
+            4
+           ]
+          ],
+          "mean_price": 39.04,
+          "min_price": 39.04,
+          "max_price": 39.04,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         }
+        ]
+       },
+       {
+        "level": "block_2h",
+        "label": "2026-11-16 HE5-6",
+        "hours": [
+         [
+          "2026-11-16",
+          5
+         ],
+         [
+          "2026-11-16",
+          6
+         ]
+        ],
+        "mean_price": 54.02,
+        "min_price": 45.82,
+        "max_price": 62.21,
+        "models": {
+         "model_1_activation_revenue": "not_computed",
+         "model_2_contributor_selection": "not_computed",
+         "model_3_dispatch_split": "not_computed",
+         "model_4_risk_commitment": "not_computed"
+        },
+        "children": [
+         {
+          "level": "hour",
+          "label": "2026-11-16 HE5",
+          "hours": [
+           [
+            "2026-11-16",
+            5
+           ]
+          ],
+          "mean_price": 45.82,
+          "min_price": 45.82,
+          "max_price": 45.82,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         },
+         {
+          "level": "hour",
+          "label": "2026-11-16 HE6",
+          "hours": [
+           [
+            "2026-11-16",
+            6
+           ]
+          ],
+          "mean_price": 62.21,
+          "min_price": 62.21,
+          "max_price": 62.21,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         }
+        ]
+       },
+       {
+        "level": "block_2h",
+        "label": "2026-11-16 HE7-8",
+        "hours": [
+         [
+          "2026-11-16",
+          7
+         ],
+         [
+          "2026-11-16",
+          8
+         ]
+        ],
+        "mean_price": 99.03,
+        "min_price": 89.19,
+        "max_price": 108.88,
+        "models": {
+         "model_1_activation_revenue": "not_computed",
+         "model_2_contributor_selection": "not_computed",
+         "model_3_dispatch_split": "not_computed",
+         "model_4_risk_commitment": "not_computed"
+        },
+        "children": [
+         {
+          "level": "hour",
+          "label": "2026-11-16 HE7",
+          "hours": [
+           [
+            "2026-11-16",
+            7
+           ]
+          ],
+          "mean_price": 89.19,
+          "min_price": 89.19,
+          "max_price": 89.19,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         },
+         {
+          "level": "hour",
+          "label": "2026-11-16 HE8",
+          "hours": [
+           [
+            "2026-11-16",
+            8
+           ]
+          ],
+          "mean_price": 108.88,
+          "min_price": 108.88,
+          "max_price": 108.88,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "level": "block_8h",
+      "label": "2026-11-16 HE9-16",
+      "hours": [
+       [
+        "2026-11-16",
+        9
+       ],
+       [
+        "2026-11-16",
+        10
+       ],
+       [
+        "2026-11-16",
+        11
+       ],
+       [
+        "2026-11-16",
+        12
+       ],
+       [
+        "2026-11-16",
+        13
+       ],
+       [
+        "2026-11-16",
+        14
+       ],
+       [
+        "2026-11-16",
+        15
+       ],
+       [
+        "2026-11-16",
+        16
+       ]
+      ],
+      "mean_price": 67.9,
+      "min_price": 53.46,
+      "max_price": 95.25,
+      "models": {
+       "model_1_activation_revenue": "not_computed",
+       "model_2_contributor_selection": "not_computed",
+       "model_3_dispatch_split": "not_computed",
+       "model_4_risk_commitment": "not_computed"
+      },
+      "children": [
+       {
+        "level": "block_2h",
+        "label": "2026-11-16 HE9-10",
+        "hours": [
+         [
+          "2026-11-16",
+          9
+         ],
+         [
+          "2026-11-16",
+          10
+         ]
+        ],
+        "mean_price": 89.23,
+        "min_price": 83.21,
+        "max_price": 95.25,
+        "models": {
+         "model_1_activation_revenue": "not_computed",
+         "model_2_contributor_selection": "not_computed",
+         "model_3_dispatch_split": "not_computed",
+         "model_4_risk_commitment": "not_computed"
+        },
+        "children": [
+         {
+          "level": "hour",
+          "label": "2026-11-16 HE9",
+          "hours": [
+           [
+            "2026-11-16",
+            9
+           ]
+          ],
+          "mean_price": 95.25,
+          "min_price": 95.25,
+          "max_price": 95.25,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         },
+         {
+          "level": "hour",
+          "label": "2026-11-16 HE10",
+          "hours": [
+           [
+            "2026-11-16",
+            10
+           ]
+          ],
+          "mean_price": 83.21,
+          "min_price": 83.21,
+          "max_price": 83.21,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         }
+        ]
+       },
+       {
+        "level": "block_2h",
+        "label": "2026-11-16 HE11-12",
+        "hours": [
+         [
+          "2026-11-16",
+          11
+         ],
+         [
+          "2026-11-16",
+          12
+         ]
+        ],
+        "mean_price": 65.59,
+        "min_price": 63.59,
+        "max_price": 67.59,
+        "models": {
+         "model_1_activation_revenue": "not_computed",
+         "model_2_contributor_selection": "not_computed",
+         "model_3_dispatch_split": "not_computed",
+         "model_4_risk_commitment": "not_computed"
+        },
+        "children": [
+         {
+          "level": "hour",
+          "label": "2026-11-16 HE11",
+          "hours": [
+           [
+            "2026-11-16",
+            11
+           ]
+          ],
+          "mean_price": 67.59,
+          "min_price": 67.59,
+          "max_price": 67.59,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         },
+         {
+          "level": "hour",
+          "label": "2026-11-16 HE12",
+          "hours": [
+           [
+            "2026-11-16",
+            12
+           ]
+          ],
+          "mean_price": 63.59,
+          "min_price": 63.59,
+          "max_price": 63.59,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         }
+        ]
+       },
+       {
+        "level": "block_2h",
+        "label": "2026-11-16 HE13-14",
+        "hours": [
+         [
+          "2026-11-16",
+          13
+         ],
+         [
+          "2026-11-16",
+          14
+         ]
+        ],
+        "mean_price": 55.39,
+        "min_price": 53.46,
+        "max_price": 57.31,
+        "models": {
+         "model_1_activation_revenue": "not_computed",
+         "model_2_contributor_selection": "not_computed",
+         "model_3_dispatch_split": "not_computed",
+         "model_4_risk_commitment": "not_computed"
+        },
+        "children": [
+         {
+          "level": "hour",
+          "label": "2026-11-16 HE13",
+          "hours": [
+           [
+            "2026-11-16",
+            13
+           ]
+          ],
+          "mean_price": 53.46,
+          "min_price": 53.46,
+          "max_price": 53.46,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         },
+         {
+          "level": "hour",
+          "label": "2026-11-16 HE14",
+          "hours": [
+           [
+            "2026-11-16",
+            14
+           ]
+          ],
+          "mean_price": 57.31,
+          "min_price": 57.31,
+          "max_price": 57.31,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         }
+        ]
+       },
+       {
+        "level": "block_2h",
+        "label": "2026-11-16 HE15-16",
+        "hours": [
+         [
+          "2026-11-16",
+          15
+         ],
+         [
+          "2026-11-16",
+          16
+         ]
+        ],
+        "mean_price": 61.41,
+        "min_price": 53.66,
+        "max_price": 69.15,
+        "models": {
+         "model_1_activation_revenue": "not_computed",
+         "model_2_contributor_selection": "not_computed",
+         "model_3_dispatch_split": "not_computed",
+         "model_4_risk_commitment": "not_computed"
+        },
+        "children": [
+         {
+          "level": "hour",
+          "label": "2026-11-16 HE15",
+          "hours": [
+           [
+            "2026-11-16",
+            15
+           ]
+          ],
+          "mean_price": 53.66,
+          "min_price": 53.66,
+          "max_price": 53.66,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         },
+         {
+          "level": "hour",
+          "label": "2026-11-16 HE16",
+          "hours": [
+           [
+            "2026-11-16",
+            16
+           ]
+          ],
+          "mean_price": 69.15,
+          "min_price": 69.15,
+          "max_price": 69.15,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "level": "block_8h",
+      "label": "2026-11-16 HE17-24",
+      "hours": [
+       [
+        "2026-11-16",
+        17
+       ],
+       [
+        "2026-11-16",
+        18
+       ],
+       [
+        "2026-11-16",
+        19
+       ],
+       [
+        "2026-11-16",
+        20
+       ],
+       [
+        "2026-11-16",
+        21
+       ],
+       [
+        "2026-11-16",
+        22
+       ],
+       [
+        "2026-11-16",
+        23
+       ],
+       [
+        "2026-11-16",
+        24
+       ]
+      ],
+      "mean_price": 75.33,
+      "min_price": 42.34,
+      "max_price": 107.69,
+      "models": {
+       "model_1_activation_revenue": "not_computed",
+       "model_2_contributor_selection": "not_computed",
+       "model_3_dispatch_split": "not_computed",
+       "model_4_risk_commitment": "not_computed"
+      },
+      "children": [
+       {
+        "level": "block_2h",
+        "label": "2026-11-16 HE17-18",
+        "hours": [
+         [
+          "2026-11-16",
+          17
+         ],
+         [
+          "2026-11-16",
+          18
+         ]
+        ],
+        "mean_price": 105.17,
+        "min_price": 102.66,
+        "max_price": 107.69,
+        "models": {
+         "model_1_activation_revenue": "not_computed",
+         "model_2_contributor_selection": "not_computed",
+         "model_3_dispatch_split": "not_computed",
+         "model_4_risk_commitment": "not_computed"
+        },
+        "children": [
+         {
+          "level": "hour",
+          "label": "2026-11-16 HE17",
+          "hours": [
+           [
+            "2026-11-16",
+            17
+           ]
+          ],
+          "mean_price": 102.66,
+          "min_price": 102.66,
+          "max_price": 102.66,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         },
+         {
+          "level": "hour",
+          "label": "2026-11-16 HE18",
+          "hours": [
+           [
+            "2026-11-16",
+            18
+           ]
+          ],
+          "mean_price": 107.69,
+          "min_price": 107.69,
+          "max_price": 107.69,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         }
+        ]
+       },
+       {
+        "level": "block_2h",
+        "label": "2026-11-16 HE19-20",
+        "hours": [
+         [
+          "2026-11-16",
+          19
+         ],
+         [
+          "2026-11-16",
+          20
+         ]
+        ],
+        "mean_price": 89.58,
+        "min_price": 80.22,
+        "max_price": 98.93,
+        "models": {
+         "model_1_activation_revenue": "not_computed",
+         "model_2_contributor_selection": "not_computed",
+         "model_3_dispatch_split": "not_computed",
+         "model_4_risk_commitment": "not_computed"
+        },
+        "children": [
+         {
+          "level": "hour",
+          "label": "2026-11-16 HE19",
+          "hours": [
+           [
+            "2026-11-16",
+            19
+           ]
+          ],
+          "mean_price": 98.93,
+          "min_price": 98.93,
+          "max_price": 98.93,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         },
+         {
+          "level": "hour",
+          "label": "2026-11-16 HE20",
+          "hours": [
+           [
+            "2026-11-16",
+            20
+           ]
+          ],
+          "mean_price": 80.22,
+          "min_price": 80.22,
+          "max_price": 80.22,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         }
+        ]
+       },
+       {
+        "level": "block_2h",
+        "label": "2026-11-16 HE21-22",
+        "hours": [
+         [
+          "2026-11-16",
+          21
+         ],
+         [
+          "2026-11-16",
+          22
+         ]
+        ],
+        "mean_price": 60.39,
+        "min_price": 54.4,
+        "max_price": 66.39,
+        "models": {
+         "model_1_activation_revenue": "not_computed",
+         "model_2_contributor_selection": "not_computed",
+         "model_3_dispatch_split": "not_computed",
+         "model_4_risk_commitment": "not_computed"
+        },
+        "children": [
+         {
+          "level": "hour",
+          "label": "2026-11-16 HE21",
+          "hours": [
+           [
+            "2026-11-16",
+            21
+           ]
+          ],
+          "mean_price": 66.39,
+          "min_price": 66.39,
+          "max_price": 66.39,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         },
+         {
+          "level": "hour",
+          "label": "2026-11-16 HE22",
+          "hours": [
+           [
+            "2026-11-16",
+            22
+           ]
+          ],
+          "mean_price": 54.4,
+          "min_price": 54.4,
+          "max_price": 54.4,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         }
+        ]
+       },
+       {
+        "level": "block_2h",
+        "label": "2026-11-16 HE23-24",
+        "hours": [
+         [
+          "2026-11-16",
+          23
+         ],
+         [
+          "2026-11-16",
+          24
+         ]
+        ],
+        "mean_price": 46.18,
+        "min_price": 42.34,
+        "max_price": 50.02,
+        "models": {
+         "model_1_activation_revenue": "not_computed",
+         "model_2_contributor_selection": "not_computed",
+         "model_3_dispatch_split": "not_computed",
+         "model_4_risk_commitment": "not_computed"
+        },
+        "children": [
+         {
+          "level": "hour",
+          "label": "2026-11-16 HE23",
+          "hours": [
+           [
+            "2026-11-16",
+            23
+           ]
+          ],
+          "mean_price": 50.02,
+          "min_price": 50.02,
+          "max_price": 50.02,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         },
+         {
+          "level": "hour",
+          "label": "2026-11-16 HE24",
+          "hours": [
+           [
+            "2026-11-16",
+            24
+           ]
+          ],
+          "mean_price": 42.34,
+          "min_price": 42.34,
+          "max_price": 42.34,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "level": "day",
+    "label": "2026-11-17",
+    "hours": [
+     [
+      "2026-11-17",
+      1
+     ],
+     [
+      "2026-11-17",
+      2
+     ],
+     [
+      "2026-11-17",
+      3
+     ],
+     [
+      "2026-11-17",
+      4
+     ],
+     [
+      "2026-11-17",
+      5
+     ],
+     [
+      "2026-11-17",
+      6
+     ],
+     [
+      "2026-11-17",
+      7
+     ],
+     [
+      "2026-11-17",
+      8
+     ],
+     [
+      "2026-11-17",
+      9
+     ],
+     [
+      "2026-11-17",
+      10
+     ],
+     [
+      "2026-11-17",
+      11
+     ],
+     [
+      "2026-11-17",
+      12
+     ],
+     [
+      "2026-11-17",
+      13
+     ],
+     [
+      "2026-11-17",
+      14
+     ],
+     [
+      "2026-11-17",
+      15
+     ],
+     [
+      "2026-11-17",
+      16
+     ],
+     [
+      "2026-11-17",
+      17
+     ],
+     [
+      "2026-11-17",
+      18
+     ],
+     [
+      "2026-11-17",
+      19
+     ],
+     [
+      "2026-11-17",
+      20
+     ],
+     [
+      "2026-11-17",
+      21
+     ],
+     [
+      "2026-11-17",
+      22
+     ],
+     [
+      "2026-11-17",
+      23
+     ],
+     [
+      "2026-11-17",
+      24
+     ]
+    ],
+    "mean_price": 50.81,
+    "min_price": 33.44,
+    "max_price": 89.73,
+    "models": {
+     "model_1_activation_revenue": "not_computed",
+     "model_2_contributor_selection": "not_computed",
+     "model_3_dispatch_split": "not_computed",
+     "model_4_risk_commitment": "not_computed"
+    },
+    "children": [
+     {
+      "level": "block_8h",
+      "label": "2026-11-17 HE1-8",
+      "hours": [
+       [
+        "2026-11-17",
+        1
+       ],
+       [
+        "2026-11-17",
+        2
+       ],
+       [
+        "2026-11-17",
+        3
+       ],
+       [
+        "2026-11-17",
+        4
+       ],
+       [
+        "2026-11-17",
+        5
+       ],
+       [
+        "2026-11-17",
+        6
+       ],
+       [
+        "2026-11-17",
+        7
+       ],
+       [
+        "2026-11-17",
+        8
+       ]
+      ],
+      "mean_price": 44.5,
+      "min_price": 33.44,
+      "max_price": 76.15,
+      "models": {
+       "model_1_activation_revenue": "not_computed",
+       "model_2_contributor_selection": "not_computed",
+       "model_3_dispatch_split": "not_computed",
+       "model_4_risk_commitment": "not_computed"
+      },
+      "children": [
+       {
+        "level": "block_2h",
+        "label": "2026-11-17 HE1-2",
+        "hours": [
+         [
+          "2026-11-17",
+          1
+         ],
+         [
+          "2026-11-17",
+          2
+         ]
+        ],
+        "mean_price": 36.61,
+        "min_price": 34.06,
+        "max_price": 39.16,
+        "models": {
+         "model_1_activation_revenue": "not_computed",
+         "model_2_contributor_selection": "not_computed",
+         "model_3_dispatch_split": "not_computed",
+         "model_4_risk_commitment": "not_computed"
+        },
+        "children": [
+         {
+          "level": "hour",
+          "label": "2026-11-17 HE1",
+          "hours": [
+           [
+            "2026-11-17",
+            1
+           ]
+          ],
+          "mean_price": 39.16,
+          "min_price": 39.16,
+          "max_price": 39.16,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         },
+         {
+          "level": "hour",
+          "label": "2026-11-17 HE2",
+          "hours": [
+           [
+            "2026-11-17",
+            2
+           ]
+          ],
+          "mean_price": 34.06,
+          "min_price": 34.06,
+          "max_price": 34.06,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         }
+        ]
+       },
+       {
+        "level": "block_2h",
+        "label": "2026-11-17 HE3-4",
+        "hours": [
+         [
+          "2026-11-17",
+          3
+         ],
+         [
+          "2026-11-17",
+          4
+         ]
+        ],
+        "mean_price": 34.82,
+        "min_price": 33.44,
+        "max_price": 36.2,
+        "models": {
+         "model_1_activation_revenue": "not_computed",
+         "model_2_contributor_selection": "not_computed",
+         "model_3_dispatch_split": "not_computed",
+         "model_4_risk_commitment": "not_computed"
+        },
+        "children": [
+         {
+          "level": "hour",
+          "label": "2026-11-17 HE3",
+          "hours": [
+           [
+            "2026-11-17",
+            3
+           ]
+          ],
+          "mean_price": 33.44,
+          "min_price": 33.44,
+          "max_price": 33.44,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         },
+         {
+          "level": "hour",
+          "label": "2026-11-17 HE4",
+          "hours": [
+           [
+            "2026-11-17",
+            4
+           ]
+          ],
+          "mean_price": 36.2,
+          "min_price": 36.2,
+          "max_price": 36.2,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         }
+        ]
+       },
+       {
+        "level": "block_2h",
+        "label": "2026-11-17 HE5-6",
+        "hours": [
+         [
+          "2026-11-17",
+          5
+         ],
+         [
+          "2026-11-17",
+          6
+         ]
+        ],
+        "mean_price": 38.87,
+        "min_price": 36.12,
+        "max_price": 41.62,
+        "models": {
+         "model_1_activation_revenue": "not_computed",
+         "model_2_contributor_selection": "not_computed",
+         "model_3_dispatch_split": "not_computed",
+         "model_4_risk_commitment": "not_computed"
+        },
+        "children": [
+         {
+          "level": "hour",
+          "label": "2026-11-17 HE5",
+          "hours": [
+           [
+            "2026-11-17",
+            5
+           ]
+          ],
+          "mean_price": 36.12,
+          "min_price": 36.12,
+          "max_price": 36.12,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         },
+         {
+          "level": "hour",
+          "label": "2026-11-17 HE6",
+          "hours": [
+           [
+            "2026-11-17",
+            6
+           ]
+          ],
+          "mean_price": 41.62,
+          "min_price": 41.62,
+          "max_price": 41.62,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         }
+        ]
+       },
+       {
+        "level": "block_2h",
+        "label": "2026-11-17 HE7-8",
+        "hours": [
+         [
+          "2026-11-17",
+          7
+         ],
+         [
+          "2026-11-17",
+          8
+         ]
+        ],
+        "mean_price": 67.69,
+        "min_price": 59.23,
+        "max_price": 76.15,
+        "models": {
+         "model_1_activation_revenue": "not_computed",
+         "model_2_contributor_selection": "not_computed",
+         "model_3_dispatch_split": "not_computed",
+         "model_4_risk_commitment": "not_computed"
+        },
+        "children": [
+         {
+          "level": "hour",
+          "label": "2026-11-17 HE7",
+          "hours": [
+           [
+            "2026-11-17",
+            7
+           ]
+          ],
+          "mean_price": 59.23,
+          "min_price": 59.23,
+          "max_price": 59.23,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         },
+         {
+          "level": "hour",
+          "label": "2026-11-17 HE8",
+          "hours": [
+           [
+            "2026-11-17",
+            8
+           ]
+          ],
+          "mean_price": 76.15,
+          "min_price": 76.15,
+          "max_price": 76.15,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "level": "block_8h",
+      "label": "2026-11-17 HE9-16",
+      "hours": [
+       [
+        "2026-11-17",
+        9
+       ],
+       [
+        "2026-11-17",
+        10
+       ],
+       [
+        "2026-11-17",
+        11
+       ],
+       [
+        "2026-11-17",
+        12
+       ],
+       [
+        "2026-11-17",
+        13
+       ],
+       [
+        "2026-11-17",
+        14
+       ],
+       [
+        "2026-11-17",
+        15
+       ],
+       [
+        "2026-11-17",
+        16
+       ]
+      ],
+      "mean_price": 44.27,
+      "min_price": 35.22,
+      "max_price": 66.59,
+      "models": {
+       "model_1_activation_revenue": "not_computed",
+       "model_2_contributor_selection": "not_computed",
+       "model_3_dispatch_split": "not_computed",
+       "model_4_risk_commitment": "not_computed"
+      },
+      "children": [
+       {
+        "level": "block_2h",
+        "label": "2026-11-17 HE9-10",
+        "hours": [
+         [
+          "2026-11-17",
+          9
+         ],
+         [
+          "2026-11-17",
+          10
+         ]
+        ],
+        "mean_price": 58.73,
+        "min_price": 50.86,
+        "max_price": 66.59,
+        "models": {
+         "model_1_activation_revenue": "not_computed",
+         "model_2_contributor_selection": "not_computed",
+         "model_3_dispatch_split": "not_computed",
+         "model_4_risk_commitment": "not_computed"
+        },
+        "children": [
+         {
+          "level": "hour",
+          "label": "2026-11-17 HE9",
+          "hours": [
+           [
+            "2026-11-17",
+            9
+           ]
+          ],
+          "mean_price": 66.59,
+          "min_price": 66.59,
+          "max_price": 66.59,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         },
+         {
+          "level": "hour",
+          "label": "2026-11-17 HE10",
+          "hours": [
+           [
+            "2026-11-17",
+            10
+           ]
+          ],
+          "mean_price": 50.86,
+          "min_price": 50.86,
+          "max_price": 50.86,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         }
+        ]
+       },
+       {
+        "level": "block_2h",
+        "label": "2026-11-17 HE11-12",
+        "hours": [
+         [
+          "2026-11-17",
+          11
+         ],
+         [
+          "2026-11-17",
+          12
+         ]
+        ],
+        "mean_price": 38.8,
+        "min_price": 37.19,
+        "max_price": 40.42,
+        "models": {
+         "model_1_activation_revenue": "not_computed",
+         "model_2_contributor_selection": "not_computed",
+         "model_3_dispatch_split": "not_computed",
+         "model_4_risk_commitment": "not_computed"
+        },
+        "children": [
+         {
+          "level": "hour",
+          "label": "2026-11-17 HE11",
+          "hours": [
+           [
+            "2026-11-17",
+            11
+           ]
+          ],
+          "mean_price": 40.42,
+          "min_price": 40.42,
+          "max_price": 40.42,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         },
+         {
+          "level": "hour",
+          "label": "2026-11-17 HE12",
+          "hours": [
+           [
+            "2026-11-17",
+            12
+           ]
+          ],
+          "mean_price": 37.19,
+          "min_price": 37.19,
+          "max_price": 37.19,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         }
+        ]
+       },
+       {
+        "level": "block_2h",
+        "label": "2026-11-17 HE13-14",
+        "hours": [
+         [
+          "2026-11-17",
+          13
+         ],
+         [
+          "2026-11-17",
+          14
+         ]
+        ],
+        "mean_price": 37.12,
+        "min_price": 36.93,
+        "max_price": 37.32,
+        "models": {
+         "model_1_activation_revenue": "not_computed",
+         "model_2_contributor_selection": "not_computed",
+         "model_3_dispatch_split": "not_computed",
+         "model_4_risk_commitment": "not_computed"
+        },
+        "children": [
+         {
+          "level": "hour",
+          "label": "2026-11-17 HE13",
+          "hours": [
+           [
+            "2026-11-17",
+            13
+           ]
+          ],
+          "mean_price": 36.93,
+          "min_price": 36.93,
+          "max_price": 36.93,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         },
+         {
+          "level": "hour",
+          "label": "2026-11-17 HE14",
+          "hours": [
+           [
+            "2026-11-17",
+            14
+           ]
+          ],
+          "mean_price": 37.32,
+          "min_price": 37.32,
+          "max_price": 37.32,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         }
+        ]
+       },
+       {
+        "level": "block_2h",
+        "label": "2026-11-17 HE15-16",
+        "hours": [
+         [
+          "2026-11-17",
+          15
+         ],
+         [
+          "2026-11-17",
+          16
+         ]
+        ],
+        "mean_price": 42.44,
+        "min_price": 35.22,
+        "max_price": 49.66,
+        "models": {
+         "model_1_activation_revenue": "not_computed",
+         "model_2_contributor_selection": "not_computed",
+         "model_3_dispatch_split": "not_computed",
+         "model_4_risk_commitment": "not_computed"
+        },
+        "children": [
+         {
+          "level": "hour",
+          "label": "2026-11-17 HE15",
+          "hours": [
+           [
+            "2026-11-17",
+            15
+           ]
+          ],
+          "mean_price": 35.22,
+          "min_price": 35.22,
+          "max_price": 35.22,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         },
+         {
+          "level": "hour",
+          "label": "2026-11-17 HE16",
+          "hours": [
+           [
+            "2026-11-17",
+            16
+           ]
+          ],
+          "mean_price": 49.66,
+          "min_price": 49.66,
+          "max_price": 49.66,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "level": "block_8h",
+      "label": "2026-11-17 HE17-24",
+      "hours": [
+       [
+        "2026-11-17",
+        17
+       ],
+       [
+        "2026-11-17",
+        18
+       ],
+       [
+        "2026-11-17",
+        19
+       ],
+       [
+        "2026-11-17",
+        20
+       ],
+       [
+        "2026-11-17",
+        21
+       ],
+       [
+        "2026-11-17",
+        22
+       ],
+       [
+        "2026-11-17",
+        23
+       ],
+       [
+        "2026-11-17",
+        24
+       ]
+      ],
+      "mean_price": 63.66,
+      "min_price": 39.44,
+      "max_price": 89.73,
+      "models": {
+       "model_1_activation_revenue": "not_computed",
+       "model_2_contributor_selection": "not_computed",
+       "model_3_dispatch_split": "not_computed",
+       "model_4_risk_commitment": "not_computed"
+      },
+      "children": [
+       {
+        "level": "block_2h",
+        "label": "2026-11-17 HE17-18",
+        "hours": [
+         [
+          "2026-11-17",
+          17
+         ],
+         [
+          "2026-11-17",
+          18
+         ]
+        ],
+        "mean_price": 79.56,
+        "min_price": 69.39,
+        "max_price": 89.73,
+        "models": {
+         "model_1_activation_revenue": "not_computed",
+         "model_2_contributor_selection": "not_computed",
+         "model_3_dispatch_split": "not_computed",
+         "model_4_risk_commitment": "not_computed"
+        },
+        "children": [
+         {
+          "level": "hour",
+          "label": "2026-11-17 HE17",
+          "hours": [
+           [
+            "2026-11-17",
+            17
+           ]
+          ],
+          "mean_price": 69.39,
+          "min_price": 69.39,
+          "max_price": 69.39,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         },
+         {
+          "level": "hour",
+          "label": "2026-11-17 HE18",
+          "hours": [
+           [
+            "2026-11-17",
+            18
+           ]
+          ],
+          "mean_price": 89.73,
+          "min_price": 89.73,
+          "max_price": 89.73,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         }
+        ]
+       },
+       {
+        "level": "block_2h",
+        "label": "2026-11-17 HE19-20",
+        "hours": [
+         [
+          "2026-11-17",
+          19
+         ],
+         [
+          "2026-11-17",
+          20
+         ]
+        ],
+        "mean_price": 68.16,
+        "min_price": 62.39,
+        "max_price": 73.92,
+        "models": {
+         "model_1_activation_revenue": "not_computed",
+         "model_2_contributor_selection": "not_computed",
+         "model_3_dispatch_split": "not_computed",
+         "model_4_risk_commitment": "not_computed"
+        },
+        "children": [
+         {
+          "level": "hour",
+          "label": "2026-11-17 HE19",
+          "hours": [
+           [
+            "2026-11-17",
+            19
+           ]
+          ],
+          "mean_price": 73.92,
+          "min_price": 73.92,
+          "max_price": 73.92,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         },
+         {
+          "level": "hour",
+          "label": "2026-11-17 HE20",
+          "hours": [
+           [
+            "2026-11-17",
+            20
+           ]
+          ],
+          "mean_price": 62.39,
+          "min_price": 62.39,
+          "max_price": 62.39,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         }
+        ]
+       },
+       {
+        "level": "block_2h",
+        "label": "2026-11-17 HE21-22",
+        "hours": [
+         [
+          "2026-11-17",
+          21
+         ],
+         [
+          "2026-11-17",
+          22
+         ]
+        ],
+        "mean_price": 62.14,
+        "min_price": 61.49,
+        "max_price": 62.8,
+        "models": {
+         "model_1_activation_revenue": "not_computed",
+         "model_2_contributor_selection": "not_computed",
+         "model_3_dispatch_split": "not_computed",
+         "model_4_risk_commitment": "not_computed"
+        },
+        "children": [
+         {
+          "level": "hour",
+          "label": "2026-11-17 HE21",
+          "hours": [
+           [
+            "2026-11-17",
+            21
+           ]
+          ],
+          "mean_price": 62.8,
+          "min_price": 62.8,
+          "max_price": 62.8,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         },
+         {
+          "level": "hour",
+          "label": "2026-11-17 HE22",
+          "hours": [
+           [
+            "2026-11-17",
+            22
+           ]
+          ],
+          "mean_price": 61.49,
+          "min_price": 61.49,
+          "max_price": 61.49,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         }
+        ]
+       },
+       {
+        "level": "block_2h",
+        "label": "2026-11-17 HE23-24",
+        "hours": [
+         [
+          "2026-11-17",
+          23
+         ],
+         [
+          "2026-11-17",
+          24
+         ]
+        ],
+        "mean_price": 44.78,
+        "min_price": 39.44,
+        "max_price": 50.13,
+        "models": {
+         "model_1_activation_revenue": "not_computed",
+         "model_2_contributor_selection": "not_computed",
+         "model_3_dispatch_split": "not_computed",
+         "model_4_risk_commitment": "not_computed"
+        },
+        "children": [
+         {
+          "level": "hour",
+          "label": "2026-11-17 HE23",
+          "hours": [
+           [
+            "2026-11-17",
+            23
+           ]
+          ],
+          "mean_price": 50.13,
+          "min_price": 50.13,
+          "max_price": 50.13,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         },
+         {
+          "level": "hour",
+          "label": "2026-11-17 HE24",
+          "hours": [
+           [
+            "2026-11-17",
+            24
+           ]
+          ],
+          "mean_price": 39.44,
+          "min_price": 39.44,
+          "max_price": 39.44,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "level": "day",
+    "label": "2026-11-18",
+    "hours": [
+     [
+      "2026-11-18",
+      1
+     ],
+     [
+      "2026-11-18",
+      2
+     ],
+     [
+      "2026-11-18",
+      3
+     ],
+     [
+      "2026-11-18",
+      4
+     ],
+     [
+      "2026-11-18",
+      5
+     ],
+     [
+      "2026-11-18",
+      6
+     ],
+     [
+      "2026-11-18",
+      7
+     ],
+     [
+      "2026-11-18",
+      8
+     ],
+     [
+      "2026-11-18",
+      9
+     ],
+     [
+      "2026-11-18",
+      10
+     ],
+     [
+      "2026-11-18",
+      11
+     ],
+     [
+      "2026-11-18",
+      12
+     ],
+     [
+      "2026-11-18",
+      13
+     ],
+     [
+      "2026-11-18",
+      14
+     ],
+     [
+      "2026-11-18",
+      15
+     ],
+     [
+      "2026-11-18",
+      16
+     ],
+     [
+      "2026-11-18",
+      17
+     ],
+     [
+      "2026-11-18",
+      18
+     ],
+     [
+      "2026-11-18",
+      19
+     ],
+     [
+      "2026-11-18",
+      20
+     ],
+     [
+      "2026-11-18",
+      21
+     ],
+     [
+      "2026-11-18",
+      22
+     ],
+     [
+      "2026-11-18",
+      23
+     ],
+     [
+      "2026-11-18",
+      24
+     ]
+    ],
+    "mean_price": 45.95,
+    "min_price": 34.52,
+    "max_price": 81.74,
+    "models": {
+     "model_1_activation_revenue": "not_computed",
+     "model_2_contributor_selection": "not_computed",
+     "model_3_dispatch_split": "not_computed",
+     "model_4_risk_commitment": "not_computed"
+    },
+    "children": [
+     {
+      "level": "block_8h",
+      "label": "2026-11-18 HE1-8",
+      "hours": [
+       [
+        "2026-11-18",
+        1
+       ],
+       [
+        "2026-11-18",
+        2
+       ],
+       [
+        "2026-11-18",
+        3
+       ],
+       [
+        "2026-11-18",
+        4
+       ],
+       [
+        "2026-11-18",
+        5
+       ],
+       [
+        "2026-11-18",
+        6
+       ],
+       [
+        "2026-11-18",
+        7
+       ],
+       [
+        "2026-11-18",
+        8
+       ]
+      ],
+      "mean_price": 44.87,
+      "min_price": 34.52,
+      "max_price": 81.74,
+      "models": {
+       "model_1_activation_revenue": "not_computed",
+       "model_2_contributor_selection": "not_computed",
+       "model_3_dispatch_split": "not_computed",
+       "model_4_risk_commitment": "not_computed"
+      },
+      "children": [
+       {
+        "level": "block_2h",
+        "label": "2026-11-18 HE1-2",
+        "hours": [
+         [
+          "2026-11-18",
+          1
+         ],
+         [
+          "2026-11-18",
+          2
+         ]
+        ],
+        "mean_price": 36.1,
+        "min_price": 35.89,
+        "max_price": 36.31,
+        "models": {
+         "model_1_activation_revenue": "not_computed",
+         "model_2_contributor_selection": "not_computed",
+         "model_3_dispatch_split": "not_computed",
+         "model_4_risk_commitment": "not_computed"
+        },
+        "children": [
+         {
+          "level": "hour",
+          "label": "2026-11-18 HE1",
+          "hours": [
+           [
+            "2026-11-18",
+            1
+           ]
+          ],
+          "mean_price": 36.31,
+          "min_price": 36.31,
+          "max_price": 36.31,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         },
+         {
+          "level": "hour",
+          "label": "2026-11-18 HE2",
+          "hours": [
+           [
+            "2026-11-18",
+            2
+           ]
+          ],
+          "mean_price": 35.89,
+          "min_price": 35.89,
+          "max_price": 35.89,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         }
+        ]
+       },
+       {
+        "level": "block_2h",
+        "label": "2026-11-18 HE3-4",
+        "hours": [
+         [
+          "2026-11-18",
+          3
+         ],
+         [
+          "2026-11-18",
+          4
+         ]
+        ],
+        "mean_price": 34.53,
+        "min_price": 34.52,
+        "max_price": 34.53,
+        "models": {
+         "model_1_activation_revenue": "not_computed",
+         "model_2_contributor_selection": "not_computed",
+         "model_3_dispatch_split": "not_computed",
+         "model_4_risk_commitment": "not_computed"
+        },
+        "children": [
+         {
+          "level": "hour",
+          "label": "2026-11-18 HE3",
+          "hours": [
+           [
+            "2026-11-18",
+            3
+           ]
+          ],
+          "mean_price": 34.52,
+          "min_price": 34.52,
+          "max_price": 34.52,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         },
+         {
+          "level": "hour",
+          "label": "2026-11-18 HE4",
+          "hours": [
+           [
+            "2026-11-18",
+            4
+           ]
+          ],
+          "mean_price": 34.53,
+          "min_price": 34.53,
+          "max_price": 34.53,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         }
+        ]
+       },
+       {
+        "level": "block_2h",
+        "label": "2026-11-18 HE5-6",
+        "hours": [
+         [
+          "2026-11-18",
+          5
+         ],
+         [
+          "2026-11-18",
+          6
+         ]
+        ],
+        "mean_price": 41.25,
+        "min_price": 39.52,
+        "max_price": 42.97,
+        "models": {
+         "model_1_activation_revenue": "not_computed",
+         "model_2_contributor_selection": "not_computed",
+         "model_3_dispatch_split": "not_computed",
+         "model_4_risk_commitment": "not_computed"
+        },
+        "children": [
+         {
+          "level": "hour",
+          "label": "2026-11-18 HE5",
+          "hours": [
+           [
+            "2026-11-18",
+            5
+           ]
+          ],
+          "mean_price": 39.52,
+          "min_price": 39.52,
+          "max_price": 39.52,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         },
+         {
+          "level": "hour",
+          "label": "2026-11-18 HE6",
+          "hours": [
+           [
+            "2026-11-18",
+            6
+           ]
+          ],
+          "mean_price": 42.97,
+          "min_price": 42.97,
+          "max_price": 42.97,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         }
+        ]
+       },
+       {
+        "level": "block_2h",
+        "label": "2026-11-18 HE7-8",
+        "hours": [
+         [
+          "2026-11-18",
+          7
+         ],
+         [
+          "2026-11-18",
+          8
+         ]
+        ],
+        "mean_price": 67.61,
+        "min_price": 53.49,
+        "max_price": 81.74,
+        "models": {
+         "model_1_activation_revenue": "not_computed",
+         "model_2_contributor_selection": "not_computed",
+         "model_3_dispatch_split": "not_computed",
+         "model_4_risk_commitment": "not_computed"
+        },
+        "children": [
+         {
+          "level": "hour",
+          "label": "2026-11-18 HE7",
+          "hours": [
+           [
+            "2026-11-18",
+            7
+           ]
+          ],
+          "mean_price": 53.49,
+          "min_price": 53.49,
+          "max_price": 53.49,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         },
+         {
+          "level": "hour",
+          "label": "2026-11-18 HE8",
+          "hours": [
+           [
+            "2026-11-18",
+            8
+           ]
+          ],
+          "mean_price": 81.74,
+          "min_price": 81.74,
+          "max_price": 81.74,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "level": "block_8h",
+      "label": "2026-11-18 HE9-16",
+      "hours": [
+       [
+        "2026-11-18",
+        9
+       ],
+       [
+        "2026-11-18",
+        10
+       ],
+       [
+        "2026-11-18",
+        11
+       ],
+       [
+        "2026-11-18",
+        12
+       ],
+       [
+        "2026-11-18",
+        13
+       ],
+       [
+        "2026-11-18",
+        14
+       ],
+       [
+        "2026-11-18",
+        15
+       ],
+       [
+        "2026-11-18",
+        16
+       ]
+      ],
+      "mean_price": 42.87,
+      "min_price": 37.02,
+      "max_price": 53.57,
+      "models": {
+       "model_1_activation_revenue": "not_computed",
+       "model_2_contributor_selection": "not_computed",
+       "model_3_dispatch_split": "not_computed",
+       "model_4_risk_commitment": "not_computed"
+      },
+      "children": [
+       {
+        "level": "block_2h",
+        "label": "2026-11-18 HE9-10",
+        "hours": [
+         [
+          "2026-11-18",
+          9
+         ],
+         [
+          "2026-11-18",
+          10
+         ]
+        ],
+        "mean_price": 49.16,
+        "min_price": 44.75,
+        "max_price": 53.57,
+        "models": {
+         "model_1_activation_revenue": "not_computed",
+         "model_2_contributor_selection": "not_computed",
+         "model_3_dispatch_split": "not_computed",
+         "model_4_risk_commitment": "not_computed"
+        },
+        "children": [
+         {
+          "level": "hour",
+          "label": "2026-11-18 HE9",
+          "hours": [
+           [
+            "2026-11-18",
+            9
+           ]
+          ],
+          "mean_price": 53.57,
+          "min_price": 53.57,
+          "max_price": 53.57,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         },
+         {
+          "level": "hour",
+          "label": "2026-11-18 HE10",
+          "hours": [
+           [
+            "2026-11-18",
+            10
+           ]
+          ],
+          "mean_price": 44.75,
+          "min_price": 44.75,
+          "max_price": 44.75,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         }
+        ]
+       },
+       {
+        "level": "block_2h",
+        "label": "2026-11-18 HE11-12",
+        "hours": [
+         [
+          "2026-11-18",
+          11
+         ],
+         [
+          "2026-11-18",
+          12
+         ]
+        ],
+        "mean_price": 41.43,
+        "min_price": 39.93,
+        "max_price": 42.93,
+        "models": {
+         "model_1_activation_revenue": "not_computed",
+         "model_2_contributor_selection": "not_computed",
+         "model_3_dispatch_split": "not_computed",
+         "model_4_risk_commitment": "not_computed"
+        },
+        "children": [
+         {
+          "level": "hour",
+          "label": "2026-11-18 HE11",
+          "hours": [
+           [
+            "2026-11-18",
+            11
+           ]
+          ],
+          "mean_price": 39.93,
+          "min_price": 39.93,
+          "max_price": 39.93,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         },
+         {
+          "level": "hour",
+          "label": "2026-11-18 HE12",
+          "hours": [
+           [
+            "2026-11-18",
+            12
+           ]
+          ],
+          "mean_price": 42.93,
+          "min_price": 42.93,
+          "max_price": 42.93,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         }
+        ]
+       },
+       {
+        "level": "block_2h",
+        "label": "2026-11-18 HE13-14",
+        "hours": [
+         [
+          "2026-11-18",
+          13
+         ],
+         [
+          "2026-11-18",
+          14
+         ]
+        ],
+        "mean_price": 38.37,
+        "min_price": 37.02,
+        "max_price": 39.71,
+        "models": {
+         "model_1_activation_revenue": "not_computed",
+         "model_2_contributor_selection": "not_computed",
+         "model_3_dispatch_split": "not_computed",
+         "model_4_risk_commitment": "not_computed"
+        },
+        "children": [
+         {
+          "level": "hour",
+          "label": "2026-11-18 HE13",
+          "hours": [
+           [
+            "2026-11-18",
+            13
+           ]
+          ],
+          "mean_price": 39.71,
+          "min_price": 39.71,
+          "max_price": 39.71,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         },
+         {
+          "level": "hour",
+          "label": "2026-11-18 HE14",
+          "hours": [
+           [
+            "2026-11-18",
+            14
+           ]
+          ],
+          "mean_price": 37.02,
+          "min_price": 37.02,
+          "max_price": 37.02,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         }
+        ]
+       },
+       {
+        "level": "block_2h",
+        "label": "2026-11-18 HE15-16",
+        "hours": [
+         [
+          "2026-11-18",
+          15
+         ],
+         [
+          "2026-11-18",
+          16
+         ]
+        ],
+        "mean_price": 42.51,
+        "min_price": 38.72,
+        "max_price": 46.3,
+        "models": {
+         "model_1_activation_revenue": "not_computed",
+         "model_2_contributor_selection": "not_computed",
+         "model_3_dispatch_split": "not_computed",
+         "model_4_risk_commitment": "not_computed"
+        },
+        "children": [
+         {
+          "level": "hour",
+          "label": "2026-11-18 HE15",
+          "hours": [
+           [
+            "2026-11-18",
+            15
+           ]
+          ],
+          "mean_price": 38.72,
+          "min_price": 38.72,
+          "max_price": 38.72,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         },
+         {
+          "level": "hour",
+          "label": "2026-11-18 HE16",
+          "hours": [
+           [
+            "2026-11-18",
+            16
+           ]
+          ],
+          "mean_price": 46.3,
+          "min_price": 46.3,
+          "max_price": 46.3,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "level": "block_8h",
+      "label": "2026-11-18 HE17-24",
+      "hours": [
+       [
+        "2026-11-18",
+        17
+       ],
+       [
+        "2026-11-18",
+        18
+       ],
+       [
+        "2026-11-18",
+        19
+       ],
+       [
+        "2026-11-18",
+        20
+       ],
+       [
+        "2026-11-18",
+        21
+       ],
+       [
+        "2026-11-18",
+        22
+       ],
+       [
+        "2026-11-18",
+        23
+       ],
+       [
+        "2026-11-18",
+        24
+       ]
+      ],
+      "mean_price": 50.12,
+      "min_price": 36.72,
+      "max_price": 77.42,
+      "models": {
+       "model_1_activation_revenue": "not_computed",
+       "model_2_contributor_selection": "not_computed",
+       "model_3_dispatch_split": "not_computed",
+       "model_4_risk_commitment": "not_computed"
+      },
+      "children": [
+       {
+        "level": "block_2h",
+        "label": "2026-11-18 HE17-18",
+        "hours": [
+         [
+          "2026-11-18",
+          17
+         ],
+         [
+          "2026-11-18",
+          18
+         ]
+        ],
+        "mean_price": 72.69,
+        "min_price": 67.96,
+        "max_price": 77.42,
+        "models": {
+         "model_1_activation_revenue": "not_computed",
+         "model_2_contributor_selection": "not_computed",
+         "model_3_dispatch_split": "not_computed",
+         "model_4_risk_commitment": "not_computed"
+        },
+        "children": [
+         {
+          "level": "hour",
+          "label": "2026-11-18 HE17",
+          "hours": [
+           [
+            "2026-11-18",
+            17
+           ]
+          ],
+          "mean_price": 67.96,
+          "min_price": 67.96,
+          "max_price": 67.96,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         },
+         {
+          "level": "hour",
+          "label": "2026-11-18 HE18",
+          "hours": [
+           [
+            "2026-11-18",
+            18
+           ]
+          ],
+          "mean_price": 77.42,
+          "min_price": 77.42,
+          "max_price": 77.42,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         }
+        ]
+       },
+       {
+        "level": "block_2h",
+        "label": "2026-11-18 HE19-20",
+        "hours": [
+         [
+          "2026-11-18",
+          19
+         ],
+         [
+          "2026-11-18",
+          20
+         ]
+        ],
+        "mean_price": 48.7,
+        "min_price": 47.72,
+        "max_price": 49.67,
+        "models": {
+         "model_1_activation_revenue": "not_computed",
+         "model_2_contributor_selection": "not_computed",
+         "model_3_dispatch_split": "not_computed",
+         "model_4_risk_commitment": "not_computed"
+        },
+        "children": [
+         {
+          "level": "hour",
+          "label": "2026-11-18 HE19",
+          "hours": [
+           [
+            "2026-11-18",
+            19
+           ]
+          ],
+          "mean_price": 49.67,
+          "min_price": 49.67,
+          "max_price": 49.67,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         },
+         {
+          "level": "hour",
+          "label": "2026-11-18 HE20",
+          "hours": [
+           [
+            "2026-11-18",
+            20
+           ]
+          ],
+          "mean_price": 47.72,
+          "min_price": 47.72,
+          "max_price": 47.72,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         }
+        ]
+       },
+       {
+        "level": "block_2h",
+        "label": "2026-11-18 HE21-22",
+        "hours": [
+         [
+          "2026-11-18",
+          21
+         ],
+         [
+          "2026-11-18",
+          22
+         ]
+        ],
+        "mean_price": 40.34,
+        "min_price": 38.64,
+        "max_price": 42.04,
+        "models": {
+         "model_1_activation_revenue": "not_computed",
+         "model_2_contributor_selection": "not_computed",
+         "model_3_dispatch_split": "not_computed",
+         "model_4_risk_commitment": "not_computed"
+        },
+        "children": [
+         {
+          "level": "hour",
+          "label": "2026-11-18 HE21",
+          "hours": [
+           [
+            "2026-11-18",
+            21
+           ]
+          ],
+          "mean_price": 42.04,
+          "min_price": 42.04,
+          "max_price": 42.04,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         },
+         {
+          "level": "hour",
+          "label": "2026-11-18 HE22",
+          "hours": [
+           [
+            "2026-11-18",
+            22
+           ]
+          ],
+          "mean_price": 38.64,
+          "min_price": 38.64,
+          "max_price": 38.64,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         }
+        ]
+       },
+       {
+        "level": "block_2h",
+        "label": "2026-11-18 HE23-24",
+        "hours": [
+         [
+          "2026-11-18",
+          23
+         ],
+         [
+          "2026-11-18",
+          24
+         ]
+        ],
+        "mean_price": 38.75,
+        "min_price": 36.72,
+        "max_price": 40.79,
+        "models": {
+         "model_1_activation_revenue": "not_computed",
+         "model_2_contributor_selection": "not_computed",
+         "model_3_dispatch_split": "not_computed",
+         "model_4_risk_commitment": "not_computed"
+        },
+        "children": [
+         {
+          "level": "hour",
+          "label": "2026-11-18 HE23",
+          "hours": [
+           [
+            "2026-11-18",
+            23
+           ]
+          ],
+          "mean_price": 40.79,
+          "min_price": 40.79,
+          "max_price": 40.79,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         },
+         {
+          "level": "hour",
+          "label": "2026-11-18 HE24",
+          "hours": [
+           [
+            "2026-11-18",
+            24
+           ]
+          ],
+          "mean_price": 36.72,
+          "min_price": 36.72,
+          "max_price": 36.72,
+          "models": {
+           "model_1_activation_revenue": "not_computed",
+           "model_2_contributor_selection": "not_computed",
+           "model_3_dispatch_split": "not_computed",
+           "model_4_risk_commitment": "not_computed"
+          },
+          "children": []
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

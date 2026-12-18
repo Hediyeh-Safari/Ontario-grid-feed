@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nested optimization tree</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:24px;color:#1d1d1f;background:#fff}
+h1{font-size:20px;font-weight:500;margin:0 0 6px}
+p.note{font-size:13px;color:#666;margin:0 0 16px;line-height:1.6}
+details{margin:6px 0 6px 18px;border-left:1px solid #e5e5e5;padding-left:10px}
+details.root{margin-left:0}
+summary{cursor:pointer;font-size:14px;font-weight:500;padding:4px 0}
+summary span{font-weight:400;color:#666;font-size:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}
+.chip{font-size:12px;padding:3px 8px;border:1px solid #d2d2d7;border-radius:8px;color:#555}
+</style>
+</head>
+<body>
+<h1>Nested optimization tree</h1>
+<p class="note" id="meta"></p>
+<div id="tree">Loading data/tree.json ...</div>
+<script>
+const MODEL_LABELS = {
+  model_1_activation_revenue: "Model 1 activation revenue",
+  model_2_contributor_selection: "Model 2 contributor selection",
+  model_3_dispatch_split: "Model 3 dispatch split",
+  model_4_risk_commitment: "Model 4 risk commitment"
+};
+function chips(models) {
+  return '<div class="chips">' + Object.keys(MODEL_LABELS).map(k =>
+    '<span class="chip">' + MODEL_LABELS[k] + ': ' + (models[k] || 'not computed') + '</span>').join('') + '</div>';
+}
+function render(n, depth) {
+  const kids = (n.children || []).map(c => render(c, depth + 1)).join('');
+  const cls = depth === 0 ? ' class="root"' : '';
+  const open = depth <= 1 ? ' open' : '';
+  return '<details' + cls + open + '><summary>' + n.label + ' <span>(' + n.level + ') mean ' +
+    n.mean_price + ' · min ' + n.min_price + ' · max ' + n.max_price + ' $/MWh</span></summary>' +
+    chips(n.models) + kids + '</details>';
+}
+fetch('data/tree.json').then(r => r.json()).then(d => {
+  document.getElementById('meta').textContent = d.scenario + ' · prices: ' + d.prices_source + ' · model results: ' + d.models_status;
+  document.getElementById('tree').innerHTML = render(d.tree, 0);
+}).catch(e => {
+  document.getElementById('tree').textContent = 'Could not load data/tree.json: ' + e;
+});
+</script>
+</body>
+</html>

@@ -6,7 +6,16 @@ build-backend = "setuptools.build_meta"
 name = "ieso-grid-pipeline"
 version = "0.1.0"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = ["pandas>=2.2", "numpy>=2.0", "requests>=2.31"]
+
+[project.optional-dependencies]
+db = ["sqlalchemy>=2.0", "psycopg2-binary>=2.9"]
+quality = ["pandera>=0.20"]
+flow = ["prefect>=3.0"]
+opt = ["pyomo>=6.7", "highspy>=1.7"]
+dashboard = ["streamlit>=1.68", "plotly>=5.20", "matplotlib>=3.8"]
+dev = ["pytest>=8.0"]
+all = ["ieso-grid-pipeline[db,quality,flow,opt,dashboard,dev]"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

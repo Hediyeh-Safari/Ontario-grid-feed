@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: daily-feed
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -21,15 +25,22 @@ jobs:
       - name: Install dependencies
         run: |
           pip install -r requirements.txt
-          pip install -e .
+          pip install -e ".[opt]"
 
       - name: Build feed from IESO
         run: python scripts/build_feed.py
+
+      - name: Fetch IESO day-ahead zonal prices
+        continue-on-error: true   # a price outage must not block the demand feed
+        run: python scripts/update_prices.py
+
+      - name: Run optimization models
+        run: python scripts/build_optimization.py
 
       - name: Commit updated data
         run: |
           git config user.name "daily-feed-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add docs/data/feed.json
-          git diff --cached --quiet || git commit -m "Update daily feed"
+          git add docs/data/feed.json docs/data/optimization.json data/market/zonal_prices.csv
+          git diff --cached --quiet || git commit -m "Update daily feed and optimization results"
           git push
