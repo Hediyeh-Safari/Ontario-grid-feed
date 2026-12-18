@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ontario Grid Feed and Demand-Response Platform</title>
+<title>GridFlex · Demand-response decision platform for Ontario</title>
 <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
 <style>
   :root{--line:#1d2a40;--ink:#e6edf7;--muted:#7d8ba5;--cyan:#22d3ee}
@@ -59,13 +59,29 @@
   table.t th:first-child,table.t td:first-child{text-align:left}
   .tag{display:inline-block;font-size:11px;color:#8a4b00;background:#fff4e0;border-radius:6px;padding:2px 6px;margin:4px 0 6px}
   .ctrl{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--muted);margin:6px 0 10px;flex-wrap:wrap}
+  .plat{padding:8px 28px 10px}
+  .plat-head h2{font-size:22px;margin:4px 0 6px}
+  .plat-head p{color:var(--muted);font-size:14px;line-height:1.6;max-width:880px;margin:0}
+  .plat-flow{margin:16px 0 12px;background:radial-gradient(600px 180px at 50% 0%,#12244a 0%,transparent 70%);border:1px solid var(--line);border-radius:18px;padding:8px}
+  .plat-flow svg{width:100%;height:auto;display:block}
+  .plat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px}
+  .plat-card{background:linear-gradient(180deg,#101a2d,#0b1322);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+  .plat-card p{color:var(--muted);font-size:13px;line-height:1.6;margin:6px 0 0}
+  .plat-card h3{font-size:16px;margin:4px 0 4px}
+  .plat-3d{margin-top:14px}
+  .plat-3d .plat-card.wide{padding:14px 16px}
+  .plat-design{margin-top:14px;background:#0c1424;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+  .plat-design p{color:var(--muted);font-size:13px;margin:8px 0 0;line-height:1.6}
+  .plat-tokens{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .tok{font-size:12px;color:var(--muted);display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+  .tok i{width:12px;height:12px;border-radius:50%;display:inline-block;border:1px solid var(--line)}
 </style>
 </head>
 <body>
 <header>
   <div>
-    <h1>Ontario grid, day by day</h1>
-    <div class="sub" id="meta">Loading data…</div>
+    <h1>GridFlex</h1>
+    <div class="sub" id="meta">Demand-response decision platform for Ontario · Loading data…</div>
   </div>
   <select id="daySel" aria-label="Choose day"></select>
 </header>
@@ -82,8 +98,70 @@
     <span>Settles the June 3, 2026 demand-response event for four customers (A to D), compares four optimization models with different objectives, and shows a nested decision tree from a 3-day window down to 1-hour slots. Tree prices are real IESO day-ahead prices for a shifted scenario (16 to 18 November 2026). Contributor costs are synthetic.</span>
   </div>
 </section>
-<nav class="nav"><a href="#market">Market</a><a href="#customers">Customers A–D</a><a href="#models">Optimization models</a><a href="#tree">Decision tree</a></nav>
+<nav class="nav"><a href="#platform">Platform</a><a href="#market">Market</a><a href="#customers">Customers A–D</a><a href="#models">Optimization models</a><a href="#tree">Decision tree</a></nav>
 
+<section id="platform" class="plat">
+  <div class="plat-head">
+    <span class="lbl">What this is</span>
+    <h2>GridFlex: from grid data to demand-response decisions</h2>
+    <p>Ontario pays customers to reduce electricity use when the grid is tight. GridFlex answers three questions for a portfolio of four customers (A to D): did the June 3, 2026 event deliver, which hours and customers are worth activating, and how do those answers change with the time window? It combines public IESO data, the IESO settlement rules, four optimization models and a nested decision tree.</p>
+  </div>
+
+  <div class="plat-flow" aria-label="How the platform works">
+    <svg viewBox="0 0 980 170" role="img" aria-labelledby="flowT">
+      <title id="flowT">Data flows from IESO reports to settlement, then to four optimization models, then to a nested decision tree, and finally to decisions.</title>
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#22d3ee"/></marker></defs>
+      <g font-family="Inter,system-ui,sans-serif" font-size="13">
+        <rect x="10" y="40" width="160" height="90" rx="14" fill="#0f1b33" stroke="#22d3ee" stroke-width="1"/>
+        <text x="90" y="72" fill="#e6edf7" text-anchor="middle" font-weight="600">IESO data</text>
+        <text x="90" y="94" fill="#7d8ba5" text-anchor="middle" font-size="11">demand, fuel, prices</text>
+        <rect x="205" y="40" width="160" height="90" rx="14" fill="#0f1b33" stroke="#22d3ee" stroke-width="1"/>
+        <text x="285" y="72" fill="#e6edf7" text-anchor="middle" font-weight="600">Settlement</text>
+        <text x="285" y="94" fill="#7d8ba5" text-anchor="middle" font-size="11">baseline, IDAF, curtailment</text>
+        <rect x="400" y="40" width="160" height="90" rx="14" fill="#0f1b33" stroke="#22d3ee" stroke-width="1"/>
+        <text x="480" y="72" fill="#e6edf7" text-anchor="middle" font-weight="600">Four models</text>
+        <text x="480" y="94" fill="#7d8ba5" text-anchor="middle" font-size="11">MILP and LP, Pyomo</text>
+        <rect x="595" y="40" width="160" height="90" rx="14" fill="#0f1b33" stroke="#22d3ee" stroke-width="1"/>
+        <text x="675" y="72" fill="#e6edf7" text-anchor="middle" font-weight="600">Decision tree</text>
+        <text x="675" y="94" fill="#7d8ba5" text-anchor="middle" font-size="11">3 days to 1 hour</text>
+        <rect x="790" y="40" width="180" height="90" rx="14" fill="#0f1b33" stroke="#a78bfa" stroke-width="1"/>
+        <text x="880" y="72" fill="#e6edf7" text-anchor="middle" font-weight="600">Decision</text>
+        <text x="880" y="94" fill="#7d8ba5" text-anchor="middle" font-size="11">which hours, which customers</text>
+        <line x1="170" y1="85" x2="203" y2="85" stroke="#22d3ee" stroke-width="2" marker-end="url(#ar)"/>
+        <line x1="365" y1="85" x2="398" y2="85" stroke="#22d3ee" stroke-width="2" marker-end="url(#ar)"/>
+        <line x1="560" y1="85" x2="593" y2="85" stroke="#22d3ee" stroke-width="2" marker-end="url(#ar)"/>
+        <line x1="755" y1="85" x2="788" y2="85" stroke="#22d3ee" stroke-width="2" marker-end="url(#ar)"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="plat-grid">
+    <div class="plat-card"><span class="lbl">Why it exists</span><p>Demand response only pays off if the right hours and customers are chosen, and the settlement is correct. GridFlex makes both checkable: every number traces back to a source file.</p></div>
+    <div class="plat-card"><span class="lbl">How decisions are made</span><p>Four models answer different questions. A nested tree then tests the same questions at smaller scales, from a 3-day window down to single hours.</p></div>
+    <div class="plat-card"><span class="lbl">What is real, what is not</span><p>IESO prices and customer consumption are real. Contributor costs are synthetic. The tree uses a shifted scenario (16 to 18 November 2026) priced with real IESO day-ahead prices.</p></div>
+  </div>
+
+  <div class="plat-3d">
+    <div class="plat-card wide">
+      <span class="lbl">3D view</span>
+      <h3>Curtailment by customer and event hour (kW), June 3, 2026</h3>
+      <p>Glass cubes show how much each customer reduced use in each hour. Height and colour both show kW. Drag to rotate, scroll to zoom. Values are the settlement results above.</p>
+      <div id="cube3d" style="width:100%;height:460px"></div>
+    </div>
+  </div>
+
+  <div class="plat-design">
+    <span class="lbl">Design system</span>
+    <div class="plat-tokens">
+      <span class="tok"><i style="background:#070b14"></i>Background #070b14</span>
+      <span class="tok"><i style="background:#22d3ee"></i>Accent cyan #22d3ee</span>
+      <span class="tok"><i style="background:#a78bfa"></i>Secondary violet #a78bfa</span>
+      <span class="tok"><i style="background:#e6edf7"></i>Text #e6edf7</span>
+      <span class="tok"><i style="background:#7d8ba5"></i>Muted #7d8ba5</span>
+    </div>
+    <p>Dark, low-glare surfaces; one accent for the main signal, one secondary for decisions; Inter for text; numbers always show units; each chart states its data source.</p>
+  </div>
+</section>
 <div class="kpis" id="kpis"></div>
 <h2 class="sec-title" id="market">Market</h2>
 <main class="grid" id="grid"></main>
@@ -485,6 +563,40 @@ main().catch(err => {
   }).catch(e => {
     box.textContent = "Could not load data/tree.json: " + e;
   });
+})();
+</script>
+<script>
+(function () {
+  const hours = ["HE13", "HE14", "HE15", "HE16"];
+  const cust = {
+    A: [5363.68, 5349.29, 5249.08, 5298.87],
+    B: [1185.98, 1191.09, 665.10, 1296.16],
+    C: [435.08, 369.16, 340.55, 412.16],
+    D: [249.91, 219.53, 151.41, 191.82]
+  };
+  const names = Object.keys(cust);
+  const scale = [[0, "#0b2a6f"], [0.25, "#1f6feb"], [0.5, "#14c8b4"], [0.75, "#ffc83d"], [1, "#ff4d7e"]];
+  const faces = [[0,1,2],[0,2,3],[4,5,6],[4,6,7],[0,1,5],[0,5,4],[1,2,6],[1,6,5],[2,3,7],[2,7,6],[3,0,4],[3,4,7]];
+  const edges = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+  const X = [], Y = [], Z = [], I = [], J = [], K = [], V = [], T = [], EX = [], EY = [], EZ = [];
+  names.forEach((c, ci) => cust[c].forEach((val, h) => {
+    const x0 = ci * 1.5, y0 = h * 1.5, x1 = x0 + 1, y1 = y0 + 1;
+    const v = [[x0,y0,0],[x1,y0,0],[x1,y1,0],[x0,y1,0],[x0,y0,val],[x1,y0,val],[x1,y1,val],[x0,y1,val]];
+    const off = X.length;
+    v.forEach(p => { X.push(p[0]); Y.push(p[1]); Z.push(p[2]); V.push(val); T.push("Customer " + c + ", " + hours[h] + "<br>" + val.toFixed(0) + " kW"); });
+    faces.forEach(f => { I.push(f[0] + off); J.push(f[1] + off); K.push(f[2] + off); });
+    edges.forEach(e => { EX.push(v[e[0]][0], v[e[1]][0], null); EY.push(v[e[0]][1], v[e[1]][1], null); EZ.push(v[e[0]][2], v[e[1]][2], null); });
+  }));
+  const solid = { type: "mesh3d", x: X, y: Y, z: Z, i: I, j: J, k: K, intensity: V, intensitymode: "vertex", colorscale: scale, cmin: 150, cmax: 5400, opacity: 0.38, flatshading: true, hovertext: T, hoverinfo: "text", showscale: true, colorbar: { title: { text: "kW", font: { size: 12, color: "#e6edf7" } }, thickness: 10, len: 0.6, tickfont: { size: 11, color: "#7d8ba5" } }, lighting: { ambient: 0.7, diffuse: 0.6, specular: 0.5, roughness: 0.4 } };
+  const outline = { type: "scatter3d", mode: "lines", x: EX, y: EY, z: EZ, line: { color: "#cfe3ff", width: 2 }, hoverinfo: "skip", showlegend: false };
+  const axis = { gridcolor: "rgba(125,139,165,0.35)", zerolinecolor: "rgba(125,139,165,0.5)", backgroundcolor: "rgba(0,0,0,0)", color: "#7d8ba5" };
+  const layout = { margin: { l: 0, r: 0, t: 10, b: 0 }, paper_bgcolor: "rgba(0,0,0,0)", font: { color: "#e6edf7" }, showlegend: false,
+    scene: {
+      xaxis: { title: "Customer", tickvals: names.map((_, i) => i * 1.5 + 0.5), ticktext: names, ...axis },
+      yaxis: { title: "Event hour", tickvals: hours.map((_, i) => i * 1.5 + 0.5), ticktext: hours, ...axis },
+      zaxis: { title: "kW curtailed", ...axis },
+      camera: { eye: { x: 1.6, y: -1.7, z: 0.9 } } } };
+  Plotly.newPlot("cube3d", [solid, outline], layout, { responsive: true, displaylogo: false });
 })();
 </script>
 </body>
