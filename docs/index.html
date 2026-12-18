@@ -84,6 +84,10 @@
 <div class="sec-sub">Four models, each with its own objective. Solved daily with Pyomo and HiGHS; results are in data/optimization.json.</div>
 <section class="opt" id="optGrid"></section>
 
+<h2 class="sec-title" id="tree">Nested optimization tree</h2>
+<div class="sec-sub">Real IESO day-ahead prices for 16 to 18 November 2026 (shifted scenario). Each node has four model slots; results are not computed yet.</div>
+<section id="treeGrid" style="font-size:14px"></section>
+
 <script>
 const FUELS = ["nuclear","gas","hydro","wind","solar","biofuel","other"];
 const COL = {nuclear:"#a78bfa", gas:"#f97316", hydro:"#22d3ee", wind:"#93c5fd",
@@ -443,6 +447,32 @@ main().catch(err => {
   const cust = m4.result.sweep[0].names;
   plot("p4b", cust.map((n, j) => ({type: "bar", name: n, x: sw.map(r => "λ " + r.lambda), y: sw.map(r => r.committed_mw[j]), marker: {color: PAL[j]}})),
     {barmode: "stack", yaxis: {title: "Committed MW"}, height: 240, margin: {t: 10, r: 10, b: 40, l: 60}});
+})();
+</script>
+<script>
+(function () {
+  const MODELS = {
+    model_1_activation_revenue: "Model 1 activation revenue",
+    model_2_contributor_selection: "Model 2 contributor selection",
+    model_3_dispatch_split: "Model 3 dispatch split",
+    model_4_risk_commitment: "Model 4 risk commitment"
+  };
+  const chips = m => '<div style="display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px">' +
+    Object.keys(MODELS).map(k => '<span style="font-size:12px;padding:3px 8px;border:1px solid var(--line,#2a3446);border-radius:8px;opacity:.8">' + MODELS[k] + ': ' + (m[k] || 'not computed') + '</span>').join('') + '</div>';
+  const render = (n, depth) => {
+    const kids = (n.children || []).map(c => render(c, depth + 1)).join('');
+    const open = depth <= 1 ? ' open' : '';
+    return '<details' + open + ' style="margin:6px 0 6px ' + (depth ? 18 : 0) + 'px;border-left:1px solid var(--line,#2a3446);padding-left:10px">' +
+      '<summary style="cursor:pointer;font-weight:500;padding:4px 0">' + n.label +
+      ' <span style="font-weight:400;opacity:.7;font-size:12px">(' + n.level + ') mean ' + n.mean_price + ' · min ' + n.min_price + ' · max ' + n.max_price + ' $/MWh</span></summary>' +
+      chips(n.models) + kids + '</details>';
+  };
+  const box = document.getElementById("treeGrid");
+  fetch("data/tree.json").then(r => r.json()).then(d => {
+    box.innerHTML = render(d.tree, 0);
+  }).catch(e => {
+    box.textContent = "Could not load data/tree.json: " + e;
+  });
 })();
 </script>
 </body>
