@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T21:00:35+00:00",
+  "generated_at": "2026-12-23T21:00:57+00:00",
   "note": "Models solved with Pyomo and HiGHS. Customer A-D data is real meter data; costs are synthetic.",
   "customers": {
     "event_date": "2026-06-03",
