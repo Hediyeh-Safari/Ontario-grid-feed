@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T21:54:58+00:00",
+  "generated_at": "2026-12-30T21:37:06+00:00",
   "note": "Models solved with Pyomo and HiGHS. Customer A-D data is real meter data; costs are synthetic.",
   "customers": {
     "event_date": "2026-06-03",
@@ -2131,6 +2131,30 @@
             "date": "2026-12-28",
             "he": 16,
             "price": 34.19,
+            "selected": false
+          },
+          {
+            "date": "2026-12-29",
+            "he": 13,
+            "price": 30.35,
+            "selected": false
+          },
+          {
+            "date": "2026-12-29",
+            "he": 14,
+            "price": 29.97,
+            "selected": false
+          },
+          {
+            "date": "2026-12-29",
+            "he": 15,
+            "price": 29.82,
+            "selected": false
+          },
+          {
+            "date": "2026-12-29",
+            "he": 16,
+            "price": 30.75,
             "selected": false
           }
         ]
