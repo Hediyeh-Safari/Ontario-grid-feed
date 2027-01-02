@@ -40,7 +40,7 @@
   <h1>Ontario Price Mechanism Lab</h1>
   <div class="sub">Empirical merit-order check on IESO day-ahead zonal prices, 3 Oct to 31 Dec 2026 (2,160 hours). It asks whether gas sets the price when its cost is the highest online, and compares Power Advisory's forecasts with what happened. It is not yet a dispatch model; the LP comes in the next step.</div>
 </header>
-<nav class="nav"><a href="index.html">← Grid Feed & DR platform</a><a href="#merit">Merit order</a><a href="#series">Hourly</a><a href="#bench">Benchmarks</a><a href="#notes">Method and caveats</a></nav>
+<nav class="nav"><a href="index.html">← Grid Feed & DR platform</a><a href="#merit">Merit order</a><a href="#series">Hourly</a><a href="#bench">Benchmarks</a><a href="#lp">LP dispatch</a><a href="#diag">Diagnostics</a><a href="#notes">Method and caveats</a></nav>
 
 <div class="kpis" id="kpis"></div>
 
@@ -73,6 +73,19 @@
     <h2>Power Advisory versus actual, by month</h2>
     <p>Actual is the mean day-ahead zonal price for the calendar month. Benchmarks are Power Advisory's period averages; the OEMP and DA zonal price are different measures, so read this as a broad check, not a test.</p>
     <table id="benchTable"></table>
+  </div>
+
+  <div class="card" id="lp">
+    <h2>LP dispatch: model versus actual</h2>
+    <p>One hourly LP over the window (HiGHS, SciPy). Price is the dual of the hourly demand balance. Base case is a closed system with no imports; the sensitivity allows imports at an assumed C$40/MWh.</p>
+    <div id="lpChart" class="plot"></div>
+    <table id="lpTable" style="margin-top:10px"></table>
+  </div>
+
+  <div class="card" id="diag">
+    <h2>Diagnostics</h2>
+    <p>Checks on the data and on the solution. Warnings are kept visible on purpose.</p>
+    <table id="diagTable"></table>
   </div>
 
   <div class="card" id="notes">
@@ -136,6 +149,30 @@ fetch('data/mechanism.json').then(r=>r.json()).then(M=>{
     `<li>SRMC: ${M.assumptions.cc_heat_rate_mmbtu_per_mwh} MMBtu/MWh × C$${M.assumptions.gas_effective_cad_per_mmbtu}/MMBtu, from Power Advisory 2025.</li>`+
     `<li>Neighbours: ${M.assumptions.neighbour_prices}.</li>`;
 });
+
+fetch('data/dispatch.json').then(r=>r.json()).then(D=>renderDispatch(D));
+function renderDispatch(D){
+  const dark={paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',font:{color:'#e6edf7',size:11},
+    margin:{l:50,r:30,t:10,b:45},xaxis:{gridcolor:'#1d2a40'},yaxis:{gridcolor:'#1d2a40'},legend:{orientation:'h',y:-0.2}};
+  const h=D.hourly;
+  Plotly.newPlot('lpChart',[
+    {x:h.map(r=>r.t),y:h.map(r=>r.actual),name:'actual DA zonal',type:'scatter',mode:'lines',line:{color:'#e6edf7',width:1}},
+    {x:h.map(r=>r.t),y:h.map(r=>r.model),name:'LP price, base (closed)',type:'scatter',mode:'lines',line:{color:'#22d3ee',width:1}}
+  ],{...dark,yaxis:{...dark.yaxis,title:'C$/MWh'},xaxis:{...dark.xaxis,type:'category',nticks:12}},{displayModeBar:false,responsive:true});
+  const m=D.metrics, s=D.sensitivity_imports;
+  document.getElementById('lpTable').innerHTML=`
+    <tr><th>Measure</th><th>Base (closed)</th><th>Sensitivity (imports at C$40)</th></tr>
+    <tr><td>MAE vs actual (C$/MWh)</td><td>${m.mae}</td><td>${s.mae_vs_actual}</td></tr>
+    <tr><td>Correlation with actual</td><td>${m.corr}</td><td>${s.corr}</td></tr>
+    <tr><td>Mean model price</td><td>${m.model_mean}</td><td>${s.mean_model_price}</td></tr>
+    <tr><td>Gas output (TWh)</td><td>${D.mix_twh.gas}</td><td>${s.gas_twh}</td></tr>
+    <tr><td>Imports (TWh)</td><td>${D.mix_twh.imports}</td><td>${s.imports_twh}</td></tr>
+    <tr><td>Dual check, hour ${D.dual_check.hour} (dual vs finite difference)</td><td colspan="2">${D.dual_check.dual_price} vs ${D.dual_check.finite_diff_price}</td></tr>`;
+  const ico={pass:'●',warn:'▲',fail:'✖'}, col={pass:'#22c55e',warn:'#f59e0b',fail:'#ef4444'};
+  document.getElementById('diagTable').innerHTML=`<tr><th>Check</th><th>Status</th><th>Note</th></tr>`+
+    D.diagnostics.map(r=>`<tr><td>${r.check}</td><td style="color:${col[r.status]}">${ico[r.status]} ${r.status}</td><td style="text-align:left">${r.note}</td></tr>`).join('');
+}
+
 function covers(period, ym){
   // period like "Aug 2026 - Oct 2026" or "Nov 2026 - Jan 2027"
   const MON={Jan:1,Feb:2,Mar:3,Apr:4,May:5,Jun:6,Jul:7,Aug:8,Sep:9,Oct:10,Nov:11,Dec:12};

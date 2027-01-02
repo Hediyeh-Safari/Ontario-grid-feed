@@ -81,7 +81,7 @@ def main() -> None:
             "cc_heat_rate_mmbtu_per_mwh": CC_HEAT_RATE,
             "gas_effective_cad_per_mmbtu": GAS_EFFECTIVE,
             "srmc_cad_per_mwh": SRMC,
-            "neighbour_prices": "not modelled in this page (NYISO and MISO not reachable from the build)",
+            "neighbour_prices": "base case closed; LP sensitivity allows imports at an assumed C$40/MWh (NYISO and MISO not reachable from the build)",
             "carbon": "included in effective gas price (Power Advisory, excess emissions charge)",
         },
         "kpi": kpi,
