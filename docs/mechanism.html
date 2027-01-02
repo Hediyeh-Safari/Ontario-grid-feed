@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ontario Price Mechanism Lab</title>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<style>
+  :root{--line:#1d2a40;--ink:#e6edf7;--muted:#7d8ba5;--cyan:#22d3ee;--amber:#f59e0b}
+  *{box-sizing:border-box}
+  body{margin:0;color:var(--ink);font-family:Inter,system-ui,sans-serif;min-height:100vh;
+       background:radial-gradient(1100px 620px at 8% -12%,#17306e 0%,transparent 60%),
+                  radial-gradient(900px 500px at 100% 0%,#3a1a63 0%,transparent 55%),#070b14}
+  header{padding:24px 28px 8px}
+  h1{margin:0;font-size:24px}
+  .sub{color:var(--muted);font-size:13px;margin-top:4px;max-width:900px;line-height:1.5}
+  nav.nav{padding:8px 28px}
+  nav.nav a{color:var(--cyan);text-decoration:none;margin-right:16px;font-size:14px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;padding:8px 28px}
+  .kpi{background:linear-gradient(180deg,#121c31,#0c1424);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:0 0 30px rgba(34,211,238,.07)}
+  .kpi b{display:block;font-size:24px;color:var(--cyan);text-shadow:0 0 18px rgba(34,211,238,.45)}
+  .kpi span{color:var(--muted);font-size:12px}
+  .grid{column-width:420px;column-gap:16px;padding:16px 28px 40px}
+  .card{break-inside:avoid;background:linear-gradient(180deg,#101a2d,#0b1322);border:1px solid var(--line);
+        border-radius:18px;padding:16px;margin-bottom:16px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+  .card h2{font-size:15px;margin:0 0 4px}
+  .card p{color:var(--muted);font-size:12.5px;margin:0 0 10px;line-height:1.5}
+  .plot{width:100%;height:300px}
+  .plot.tall{height:380px}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}
+  th:first-child,td:first-child{text-align:left}
+  th{color:var(--muted);font-weight:500}
+  .note{font-size:12px;color:var(--muted);line-height:1.6}
+  .note li{margin-bottom:4px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Ontario Price Mechanism Lab</h1>
+  <div class="sub">Empirical merit-order check on IESO day-ahead zonal prices, 3 Oct to 31 Dec 2026 (2,160 hours). It asks whether gas sets the price when its cost is the highest online, and compares Power Advisory's forecasts with what happened. It is not yet a dispatch model; the LP comes in the next step.</div>
+</header>
+<nav class="nav"><a href="index.html">← Grid Feed & DR platform</a><a href="#merit">Merit order</a><a href="#series">Hourly</a><a href="#bench">Benchmarks</a><a href="#lp">LP dispatch</a><a href="#diag">Diagnostics</a><a href="#notes">Method and caveats</a></nav>
+
+<div class="kpis" id="kpis"></div>
+
+<div class="grid">
+  <div class="card" id="merit">
+    <h2>Price versus net load</h2>
+    <p>Each dot is one hour. Net load is Ontario demand minus wind and solar. The dashed line is gas SRMC at C$49.44/MWh (8 MMBtu/MWh × C$6.18/MMBtu, Power Advisory inputs).</p>
+    <div id="scatter" class="plot tall"></div>
+  </div>
+
+  <div class="card">
+    <h2>Average price by net-load decile</h2>
+    <p>Decile 1 is the lowest net load. Bars show mean price; the line shows the 90th percentile.</p>
+    <div id="deciles" class="plot"></div>
+  </div>
+
+  <div class="card">
+    <h2>Does gas run when price clears its cost?</h2>
+    <p>Share of hours where price is at or above SRMC, split by whether gas output was above its median.</p>
+    <div id="gasShare" class="plot"></div>
+  </div>
+
+  <div class="card" id="series">
+    <h2>Hourly price, demand and gas output</h2>
+    <p>Day-ahead zonal price (left axis) against Ontario demand and gas output (right axis, MW).</p>
+    <div id="hourly" class="plot tall"></div>
+  </div>
+
+  <div class="card" id="bench">
+    <h2>Power Advisory versus actual, by month</h2>
+    <p>Actual is the mean day-ahead zonal price for the calendar month. Benchmarks are Power Advisory's period averages; the OEMP and DA zonal price are different measures, so read this as a broad check, not a test.</p>
+    <table id="benchTable"></table>
+  </div>
+
+  <div class="card" id="lp">
+    <h2>LP dispatch: model versus actual</h2>
+    <p>One hourly LP over the window (HiGHS, SciPy). Price is the dual of the hourly demand balance. Base case is a closed system with no imports; the sensitivity allows imports at an assumed C$40/MWh.</p>
+    <div id="lpChart" class="plot"></div>
+    <table id="lpTable" style="margin-top:10px"></table>
+  </div>
+
+  <div class="card" id="diag">
+    <h2>Diagnostics</h2>
+    <p>Checks on the data and on the solution. Warnings are kept visible on purpose.</p>
+    <table id="diagTable"></table>
+  </div>
+
+  <div class="card" id="notes">
+    <h2>Method and caveats</h2>
+    <ul class="note" id="caveats"></ul>
+  </div>
+</div>
+
+<script>
+fetch('data/mechanism.json').then(r=>r.json()).then(M=>{
+  const k=M.kpi;
+  const kp=[
+    ['Average price (C$/MWh)',k.avg_price],
+    ['On-peak average',k.on_peak_avg],
+    ['Off-peak average',k.off_peak_avg],
+    ['Hours above gas SRMC',k.hours_above_srmc_pct+'%'],
+    ['Gas SRMC (C$/MWh)',k.srmc_cad],
+    ['Max hourly price',k.max_price]
+  ];
+  document.getElementById('kpis').innerHTML=kp.map(([a,b])=>`<div class="kpi"><b>${b}</b><span>${a}</span></div>`).join('');
+
+  const dark={paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',font:{color:'#e6edf7',size:11},
+    margin:{l:50,r:30,t:10,b:45},xaxis:{gridcolor:'#1d2a40'},yaxis:{gridcolor:'#1d2a40'},legend:{orientation:'h',y:-0.2}};
+  const cfg={displayModeBar:false,responsive:true};
+
+  Plotly.newPlot('scatter',[
+    {x:M.scatter.map(p=>p.nl),y:M.scatter.map(p=>p.p),mode:'markers',type:'scatter',name:'hours',
+     marker:{color:'#22d3ee',size:5,opacity:.55}},
+    {x:[Math.min(...M.scatter.map(p=>p.nl)),Math.max(...M.scatter.map(p=>p.nl))],y:[k.srmc_cad,k.srmc_cad],
+     mode:'lines',name:'gas SRMC',line:{color:'#f59e0b',dash:'dash',width:2}}
+  ],{...dark,xaxis:{...dark.xaxis,title:'Net load (MW)'},yaxis:{...dark.yaxis,title:'C$/MWh'}},cfg);
+
+  const dc=M.deciles;
+  Plotly.newPlot('deciles',[
+    {x:dc.map(r=>'D'+r.nl_decile),y:dc.map(r=>r.price_mean),type:'bar',name:'mean price',marker:{color:'#22d3ee'}},
+    {x:dc.map(r=>'D'+r.nl_decile),y:dc.map(r=>r.price_p90),mode:'lines+markers',name:'p90',line:{color:'#f59e0b'}}
+  ],{...dark,yaxis:{...dark.yaxis,title:'C$/MWh'}},cfg);
+
+  const g=k;
+  Plotly.newPlot('gasShare',[
+    {x:['Gas output above median','Gas output at or below median'],
+     y:[g.gas_on_hours_above_srmc_pct,g.gas_off_hours_above_srmc_pct],type:'bar',
+     marker:{color:['#22d3ee','#7d8ba5']},text:[g.gas_on_hours_above_srmc_pct+'%',g.gas_off_hours_above_srmc_pct+'%'],textposition:'auto'}
+  ],{...dark,yaxis:{...dark.yaxis,title:'% of hours with price ≥ SRMC',range:[0,100]}},cfg);
+
+  const s=M.series;
+  Plotly.newPlot('hourly',[
+    {x:s.map(r=>r.t),y:s.map(r=>r.price),name:'price (C$/MWh)',type:'scatter',mode:'lines',line:{color:'#e6edf7',width:1}},
+    {x:s.map(r=>r.t),y:s.map(r=>r.demand),name:'Ontario demand (MW)',yaxis:'y2',type:'scatter',mode:'lines',line:{color:'#22d3ee',width:1},opacity:.6},
+    {x:s.map(r=>r.t),y:s.map(r=>r.gas),name:'gas output (MW)',yaxis:'y2',type:'scatter',mode:'lines',line:{color:'#f59e0b',width:1},opacity:.6}
+  ],{...dark,yaxis:{...dark.yaxis,title:'C$/MWh'},yaxis2:{overlaying:'y',side:'right',title:'MW',gridcolor:'rgba(0,0,0,0)'},xaxis:{...dark.xaxis,type:'category',nticks:12}},cfg);
+
+  const rows=M.monthly.map(m=>{
+    const pa=M.benchmarks.filter(b=>String(b.edition)==='2025'&&covers(b.period,m.month));
+    return `<tr><td>${m.month}</td><td>${m.actual_avg.toFixed(2)}</td><td>${pa.length?pa[0].average_cad.toFixed(2)+' ('+pa[0].period+')':'—'}</td></tr>`;
+  }).join('');
+  document.getElementById('benchTable').innerHTML=`<tr><th>Month</th><th>Actual DA zonal avg</th><th>Power Advisory 2025 edition avg</th></tr>`+rows;
+
+  document.getElementById('caveats').innerHTML=
+    M.caveats.map(c=>`<li>${c}</li>`).join('')+
+    `<li>SRMC: ${M.assumptions.cc_heat_rate_mmbtu_per_mwh} MMBtu/MWh × C$${M.assumptions.gas_effective_cad_per_mmbtu}/MMBtu, from Power Advisory 2025.</li>`+
+    `<li>Neighbours: ${M.assumptions.neighbour_prices}.</li>`;
+});
+
+fetch('data/dispatch.json').then(r=>r.json()).then(D=>renderDispatch(D));
+function renderDispatch(D){
+  const dark={paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',font:{color:'#e6edf7',size:11},
+    margin:{l:50,r:30,t:10,b:45},xaxis:{gridcolor:'#1d2a40'},yaxis:{gridcolor:'#1d2a40'},legend:{orientation:'h',y:-0.2}};
+  const h=D.hourly;
+  Plotly.newPlot('lpChart',[
+    {x:h.map(r=>r.t),y:h.map(r=>r.actual),name:'actual DA zonal',type:'scatter',mode:'lines',line:{color:'#e6edf7',width:1}},
+    {x:h.map(r=>r.t),y:h.map(r=>r.model),name:'LP price, base (closed)',type:'scatter',mode:'lines',line:{color:'#22d3ee',width:1}}
+  ],{...dark,yaxis:{...dark.yaxis,title:'C$/MWh'},xaxis:{...dark.xaxis,type:'category',nticks:12}},{displayModeBar:false,responsive:true});
+  const m=D.metrics, s=D.sensitivity_imports;
+  document.getElementById('lpTable').innerHTML=`
+    <tr><th>Measure</th><th>Base (closed)</th><th>Sensitivity (imports at C$40)</th></tr>
+    <tr><td>MAE vs actual (C$/MWh)</td><td>${m.mae}</td><td>${s.mae_vs_actual}</td></tr>
+    <tr><td>Correlation with actual</td><td>${m.corr}</td><td>${s.corr}</td></tr>
+    <tr><td>Mean model price</td><td>${m.model_mean}</td><td>${s.mean_model_price}</td></tr>
+    <tr><td>Gas output (TWh)</td><td>${D.mix_twh.gas}</td><td>${s.gas_twh}</td></tr>
+    <tr><td>Imports (TWh)</td><td>${D.mix_twh.imports}</td><td>${s.imports_twh}</td></tr>
+    <tr><td>Dual check, hour ${D.dual_check.hour} (dual vs finite difference)</td><td colspan="2">${D.dual_check.dual_price} vs ${D.dual_check.finite_diff_price}</td></tr>`;
+  const ico={pass:'●',warn:'▲',fail:'✖'}, col={pass:'#22c55e',warn:'#f59e0b',fail:'#ef4444'};
+  document.getElementById('diagTable').innerHTML=`<tr><th>Check</th><th>Status</th><th>Note</th></tr>`+
+    D.diagnostics.map(r=>`<tr><td>${r.check}</td><td style="color:${col[r.status]}">${ico[r.status]} ${r.status}</td><td style="text-align:left">${r.note}</td></tr>`).join('');
+}
+
+function covers(period, ym){
+  // period like "Aug 2026 - Oct 2026" or "Nov 2026 - Jan 2027"
+  const MON={Jan:1,Feb:2,Mar:3,Apr:4,May:5,Jun:6,Jul:7,Aug:8,Sep:9,Oct:10,Nov:11,Dec:12};
+  const parts=period.split(' - ').map(x=>{const [mo,yr]=x.trim().split(' ');return +yr*12+MON[mo]-1;});
+  const [y,m]=ym.split('-').map(Number);
+  const v=y*12+m-1;
+  return v>=parts[0] && v<=parts[1];
+}
+</script>
+</body>
+</html>
