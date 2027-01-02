@@ -126,7 +126,7 @@ fetch('data/mechanism.json').then(r=>r.json()).then(M=>{
   ],{...dark,yaxis:{...dark.yaxis,title:'C$/MWh'},yaxis2:{overlaying:'y',side:'right',title:'MW',gridcolor:'rgba(0,0,0,0)'},xaxis:{...dark.xaxis,type:'category',nticks:12}},cfg);
 
   const rows=M.monthly.map(m=>{
-    const pa=M.benchmarks.filter(b=>b.edition==='2025'&&covers(b.period,m.month));
+    const pa=M.benchmarks.filter(b=>String(b.edition)==='2025'&&covers(b.period,m.month));
     return `<tr><td>${m.month}</td><td>${m.actual_avg.toFixed(2)}</td><td>${pa.length?pa[0].average_cad.toFixed(2)+' ('+pa[0].period+')':'—'}</td></tr>`;
   }).join('');
   document.getElementById('benchTable').innerHTML=`<tr><th>Month</th><th>Actual DA zonal avg</th><th>Power Advisory 2025 edition avg</th></tr>`+rows;
