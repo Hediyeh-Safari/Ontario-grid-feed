@@ -1,0 +1,14 @@
+edition,period,on_peak_cad,off_peak_cad,average_cad,price_basis,source
+2025,Nov 2025 - Jan 2026,66.22,45.89,55.13,OEMP (post-MRP),https://www.oeb.ca/sites/default/files/rpp-wholesale-market-price-forecast-20251017.pdf
+2025,Feb 2026 - Apr 2026,63.45,47.43,54.85,OEMP (post-MRP),https://www.oeb.ca/sites/default/files/rpp-wholesale-market-price-forecast-20251017.pdf
+2025,May 2026 - Jul 2026,55.62,30.69,42.17,OEMP (post-MRP),https://www.oeb.ca/sites/default/files/rpp-wholesale-market-price-forecast-20251017.pdf
+2025,Aug 2026 - Oct 2026,73.20,50.04,60.55,OEMP (post-MRP),https://www.oeb.ca/sites/default/files/rpp-wholesale-market-price-forecast-20251017.pdf
+2025,Nov 2026 - Jan 2027,108.83,82.54,94.53,OEMP (post-MRP),https://www.oeb.ca/sites/default/files/rpp-wholesale-market-price-forecast-20251017.pdf
+2025,Feb 2027 - Apr 2027,97.06,77.29,86.46,OEMP (post-MRP),https://www.oeb.ca/sites/default/files/rpp-wholesale-market-price-forecast-20251017.pdf
+2025,Nov 2025 - Apr 2027,77.37,55.57,65.56,OEMP (post-MRP),https://www.oeb.ca/sites/default/files/rpp-wholesale-market-price-forecast-20251017.pdf
+2024,Aug 2025 - Oct 2025,40.34,27.78,33.50,HOEP (pre-MRP),https://www.oeb.ca/sites/default/files/rpp-wholesale-market-price-forecast-20241018.pdf
+2024,Nov 2025 - Jan 2026,58.51,43.02,50.08,HOEP (pre-MRP),https://www.oeb.ca/sites/default/files/rpp-wholesale-market-price-forecast-20241018.pdf
+2024,Feb 2026 - Apr 2026,56.68,44.80,50.26,HOEP (pre-MRP),https://www.oeb.ca/sites/default/files/rpp-wholesale-market-price-forecast-20241018.pdf
+2024,Nov 2024 - Apr 2026,45.56,33.11,38.81,HOEP (pre-MRP),https://www.oeb.ca/sites/default/files/rpp-wholesale-market-price-forecast-20241018.pdf
+2023,Nov 2024 - Jan 2025,52.63,37.38,44.35,HOEP (pre-MRP),https://collections.ola.org/ser/271048/2023/202311-202504.pdf
+2023,Feb 2025 - Apr 2025,53.38,41.87,47.17,HOEP (pre-MRP),https://collections.ola.org/ser/271048/2023/202311-202504.pdf
